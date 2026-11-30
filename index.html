@@ -182,7 +182,21 @@
             </div>
 
             <!-- 世界農業知識記念 クリアタイムランキング＆リステッド競争 2分間正解数ランキング -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <!-- ジャパンカップ クリアタイムランキング -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-red-600">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-red-100 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-red-600 text-white font-keiba text-xs px-2.5 py-1 rounded">JAPAN CUP RANKING</span>
+                            <h3 class="font-keiba text-sm sm:text-base text-red-950">🇯🇵 ジャパンカップ タイムランキング</h3>
+                        </div>
+                        <span class="text-[11px] text-gray-500">※全3問完全制覇で自動記録</span>
+                    </div>
+                    <div id="japancup-ranking-list" class="space-y-2 text-xs sm:text-sm">
+                        <div class="text-center text-gray-400 py-4">ランキングを読み込み中...</div>
+                    </div>
+                </div>
+
                 <!-- 世界農業知識記念 クリアタイムランキング -->
                 <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-purple-700">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-purple-100 pb-2">
@@ -661,6 +675,7 @@
             g1_autumn: false,
             g1_winter: false,
             g1_japancup: false,
+            g1_teiosho: false,
             g1_dubai: false,
             g1_hongkong: false,
             g1_arc: false,
@@ -729,6 +744,7 @@
                 cloudStatus.textContent = "🟢 クラウド同期中（戦績・G1完全制覇記録を自動保存）";
                 cloudStatus.classList.add("text-green-700", "font-bold");
                 await loadUserStats(user.uid);
+                subscribeJapanCupRanking();
                 subscribeWorldRanking();
                 subscribeListedRanking();
             } else {
@@ -738,9 +754,10 @@
                 cloudStatus.classList.remove("text-green-700", "font-bold");
                 window.classWinsStatus = { op: false, listed: false, '1win': false, '2win': false, '3win': false, g3: false, g2: false };
                 window.customHorseProfile = null;
-                window.perfectG1Status = { g1_spring: false, g1_summer: false, g1_autumn: false, g1_winter: false, g1_japancup: false, g1_dubai: false, g1_hongkong: false, g1_arc: false, g1_world: false };
+                window.perfectG1Status = { g1_spring: false, g1_summer: false, g1_autumn: false, g1_winter: false, g1_japancup: false, g1_teiosho: false, g1_dubai: false, g1_hongkong: false, g1_arc: false, g1_world: false };
                 updateStatsUI({ races: 0, wins: 0, g1Wins: 0 });
                 if (typeof initHomeScreen === 'function') initHomeScreen();
+                subscribeJapanCupRanking();
                 subscribeWorldRanking();
                 subscribeListedRanking();
             }
@@ -899,6 +916,110 @@
 
         // 初期起動時にランキング購読開始
         subscribeWorldRanking();
+
+        // ジャパンカップのクリアタイムランキング（公開データ）をリアルタイム購読
+        let unsubscribeJapanCupRanking = null;
+        function subscribeJapanCupRanking() {
+            const listEl = document.getElementById('japancup-ranking-list');
+            if (!listEl) return;
+
+            if (unsubscribeJapanCupRanking) {
+                unsubscribeJapanCupRanking();
+                unsubscribeJapanCupRanking = null;
+            }
+
+            const rankingColRef = collection(db, 'artifacts', appId, 'public', 'data', 'japancup_g1_leaderboard');
+            unsubscribeJapanCupRanking = onSnapshot(rankingColRef, (snapshot) => {
+                const records = [];
+                snapshot.forEach((docSnap) => {
+                    const d = docSnap.data();
+                    if (typeof d.bestTime === 'number') {
+                        records.push({ uid: docSnap.id, ...d });
+                    }
+                });
+
+                // タイムが速い（秒数が小さい）順にソート
+                records.sort((a, b) => a.bestTime - b.bestTime);
+                const top10 = records.slice(0, 10);
+
+                if (top10.length === 0) {
+                    listEl.innerHTML = `<div class="text-center text-gray-500 py-4 bg-red-50/50 rounded-xl border border-dashed border-red-200">まだ完全制覇者はいません。東京2400m最速レコードを狙おう！</div>`;
+                    return;
+                }
+
+                listEl.innerHTML = top10.map((rec, index) => {
+                    const rank = index + 1;
+                    let rankBadge = `<span class="w-7 h-7 rounded-full bg-gray-200 text-gray-700 font-keiba text-xs flex items-center justify-center shrink-0">${rank}位</span>`;
+                    let rowStyle = "bg-gray-50 border-gray-200";
+                    if (rank === 1) {
+                        rankBadge = `<span class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 text-green-950 font-keiba text-xs flex items-center justify-center shadow shrink-0">1位</span>`;
+                        rowStyle = "bg-amber-50 border-amber-300 font-bold";
+                    } else if (rank === 2) {
+                        rankBadge = `<span class="w-7 h-7 rounded-full bg-gradient-to-br from-gray-200 to-gray-400 text-gray-900 font-keiba text-xs flex items-center justify-center shadow shrink-0">2位</span>`;
+                        rowStyle = "bg-slate-50 border-slate-300";
+                    } else if (rank === 3) {
+                        rankBadge = `<span class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-600 to-orange-700 text-white font-keiba text-xs flex items-center justify-center shadow shrink-0">3位</span>`;
+                        rowStyle = "bg-orange-50/60 border-orange-200";
+                    }
+
+                    const isMe = (currentUser && rec.uid === currentUser.uid);
+                    const safeName = (rec.name || "名無しの騎手").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    const avatarUrl = rec.photoURL || "https://placehold.co/40x40/dc2626/ffffff?text=JC";
+
+                    return `
+                        <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${rowStyle} ${isMe ? 'ring-2 ring-red-500' : ''}">
+                            <div class="flex items-center space-x-2.5 min-w-0">
+                                ${rankBadge}
+                                <img src="${avatarUrl}" onerror="this.src='https://placehold.co/40x40/dc2626/ffffff?text=JC'" alt="icon" class="w-6 h-6 rounded-full border border-red-300 shrink-0">
+                                <span class="truncate text-gray-900">${safeName}</span>
+                                ${isMe ? '<span class="bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded shrink-0">あなた</span>' : ''}
+                            </div>
+                            <div class="font-keiba text-red-800 text-sm sm:text-base shrink-0 ml-2">
+                                ⏱ ${rec.bestTime}秒
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }, (error) => {
+                if (error && error.code === 'permission-denied') {
+                    listEl.innerHTML = `<div class="text-center text-gray-600 py-4 px-3 bg-red-50/60 rounded-xl border border-dashed border-red-300 text-xs">🔒 Firestoreのpublic/dataルールを設定すると表示されます</div>`;
+                } else {
+                    listEl.innerHTML = `<div class="text-center text-gray-400 py-3">ランキングを取得できませんでした</div>`;
+                }
+            });
+        }
+
+        // ジャパンカップのクリアタイムを保存（自己ベスト更新時のみ上書き）
+        window.saveJapanCupClearTime = async function(clearSeconds) {
+            if (!currentUser) {
+                showToast("※Googleログインするとジャパンカップランキングにタイムが記録されます！");
+                return;
+            }
+            try {
+                const rankDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'japancup_g1_leaderboard', currentUser.uid);
+                const snap = await getDoc(rankDocRef);
+                let prevBest = null;
+                if (snap.exists() && typeof snap.data().bestTime === 'number') {
+                    prevBest = snap.data().bestTime;
+                }
+
+                if (prevBest === null || clearSeconds < prevBest) {
+                    await setDoc(rankDocRef, {
+                        name: currentUser.displayName || "騎手",
+                        photoURL: currentUser.photoURL || "",
+                        bestTime: clearSeconds,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                    showToast(`🇯🇵 ジャパンカップ 自己ベスト更新（${clearSeconds}秒）！ランキングに登録しました！`);
+                } else {
+                    showToast(`ジャパンカップ クリアタイム：${clearSeconds}秒（自己ベスト：${prevBest}秒）`);
+                }
+            } catch (e) {
+                console.error("Save JapanCup Time Error:", e);
+            }
+        };
+
+        subscribeJapanCupRanking();
 
         // リステッド競争（2分間耐久）正解数ランキングをリアルタイム購読
         let unsubscribeListedRanking = null;
@@ -1478,6 +1599,15 @@
                 icon: '🥈'
             },
             {
+                id: 'g2_tulip',
+                grade: 'G2・花卉',
+                name: 'チューリップ賞',
+                desc: '阪神芝1600m春の重賞！花・花卉園芸の筆記問題（全3問）！最終直線はブエナビスタ！',
+                badgeColor: 'bg-gradient-to-r from-pink-600 to-red-500 text-white',
+                borderColor: 'border-pink-500',
+                icon: '🌷'
+            },
+            {
                 id: 'g1_spring',
                 grade: 'G1・春',
                 name: '天皇賞（春）',
@@ -1521,6 +1651,15 @@
                 badgeColor: 'bg-gradient-to-r from-red-600 via-white to-red-600 text-red-950 border border-red-400',
                 borderColor: 'border-red-500',
                 icon: '🇯🇵'
+            },
+            {
+                id: 'g1_teiosho',
+                grade: 'G1・ダート',
+                name: '帝王賞',
+                desc: '大井ダート2000m頂上決戦！土・土壌学の超難問（全問筆記）！最終直線はメイショウハリオとの一騎打ち！',
+                badgeColor: 'bg-gradient-to-r from-amber-800 via-yellow-600 to-amber-800 text-white border border-yellow-300',
+                borderColor: 'border-amber-700',
+                icon: '🏜️'
             },
             {
                 id: 'g1_dubai',
@@ -1596,8 +1735,8 @@
             if (clsId === '1win') return !!cw.op;
             if (clsId === '2win') return !!cw['1win'];
             if (clsId === '3win') return !!cw['2win'];
-            if (clsId === 'g3' || clsId === 'g3_ibis' || clsId === 'g2') return !!cw['3win'];
-            if (['g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup'].includes(clsId)) {
+            if (clsId === 'g3' || clsId === 'g3_ibis' || clsId === 'g2' || clsId === 'g2_tulip') return !!cw['3win'];
+            if (['g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup', 'g1_teiosho'].includes(clsId)) {
                 return !!(cw.g3 && cw.g2);
             }
             if (clsId === 'g1_dubai') return isDubaiUnlocked();
@@ -1834,6 +1973,33 @@
                     exp: "「CEC（Cation Exchange Capacity）」が高い土ほど保肥力が高く、肥料が流亡しにくくなります。"
                 }
             ],
+            'g2_tulip': [
+                {
+                    type: 'written',
+                    category: "花卉園芸・開花調節（チューリップ賞・筆記1）",
+                    q: "キクやコスモス、ポインセチアのように、1日のうち夜（暗期）の長さが一定時間以上になると花芽を形成する植物を「〇〇植物」という？（漢字2文字）",
+                    acceptedAnswers: ["短日", "たんじつ", "短日植物", "たんじつしょくぶつ"],
+                    displayAnswer: "短日（短日植物）",
+                    exp: "キクは代表的な「短日植物」であるため、秋に電照（夜間照明）を行って暗期を短くすることで開花を遅らせる「電照菊」の栽培が行われます。"
+                },
+                {
+                    type: 'written',
+                    category: "球根植物の構造（チューリップ賞・筆記2）",
+                    q: "チューリップやユリ、ヒヤシンスなどの球根のように、養分を蓄えた肉厚の葉（鱗片葉）が重なり合ってできている地下茎のタイプを漢字2文字で何という？（〇けい）",
+                    acceptedAnswers: ["鱗茎", "りんけい", "リンケイ"],
+                    displayAnswer: "鱗茎（りんけい）",
+                    exp: "チューリップやタマネギなどの球根は葉が養分を蓄えて変化した「鱗茎（りんけい）」です（ダリアは塊根、グラジオラスは球茎）。"
+                },
+                {
+                    type: 'written',
+                    rivalHorse: "ブエナビスタ",
+                    category: "チューリップ賞（阪神芝1600m）最終決戦・筆記3",
+                    q: "【ブエナビスタに勝て！】阪神外回りの直線一気！切り花（バラやカーネーションなど）を長持ちさせるため、道管に空気が入って水が吸い上げられなくなる「水揚げ不良」を防ぐ目的で、水中で茎の先端を斜めに切り戻す技術を漢字3文字で何という？",
+                    acceptedAnswers: ["水切り", "みずきり", "水中切り", "すいちゅうぎり"],
+                    displayAnswer: "水切り（みずきり）",
+                    exp: "名牝ブエナビスタの豪脚をハナ差抑え切った！！「水切り」を行うことで導管内への気泡混入（エンボリズム）を防ぎ、切り花の鮮度を長く保つことができます！"
+                }
+            ],
             'g1_spring': [
                 {
                     type: 'written',
@@ -1967,6 +2133,33 @@
                     acceptedAnswers: ["地理的表示", "ちりてきひょうじ", "チリテキヒョウジ", "地理的表示保護制度"],
                     displayAnswer: "地理的表示（GI）保護制度",
                     exp: "世界レコード2分20秒6の女傑アーモンドアイをゴール前でハナ差差し切った！！「地理的表示（GI）保護制度」は日本の伝統ある地域ブランド農産物を世界へ守る切り札です！"
+                }
+            ],
+            'g1_teiosho': [
+                {
+                    type: 'written',
+                    category: "土壌物理・土づくり（帝王賞・筆記1）",
+                    q: "土の粒子（砂・シルト・粘土）が腐植や微生物の働きによって結びつき、大小の隙間（孔隙）を持つことで水はけ（排水性）と水持ち（保水性）の両方に優れた理想的な土壌構造を「〇〇構造」という？（漢字2文字）",
+                    acceptedAnswers: ["団粒", "だんりゅう", "団粒構造", "だんりゅうこうぞう"],
+                    displayAnswer: "団粒（団粒構造）",
+                    exp: "「団粒構造」の土は、粒と粒の大きな隙間で排水性・通気性を確保しつつ、粒の中の小さな隙間で水分と養分をしっかり保持できる最高の状態です！"
+                },
+                {
+                    type: 'written',
+                    category: "土壌化学・酸度矯正（帝王賞・筆記2）",
+                    q: "雨が多い日本の畑は酸性に傾きやすいため、作物を植える前にアルカリ性の資材をまいて中和する。代表的な石灰資材のうち、マグネシウム（苦土）とカルシウムを同時に補給できる資材を漢字4文字で何という？",
+                    acceptedAnswers: ["苦土石灰", "くどせっかい", "クドセッカイ"],
+                    displayAnswer: "苦土石灰（くどせっかい）",
+                    exp: "「苦土石灰（ドロマイト）」は土壌のpH（酸度）を矯正すると同時に、光合成の葉緑素（クロロフィル）の中心成分であるマグネシウムを補給できる優れた資材です。"
+                },
+                {
+                    type: 'written',
+                    rivalHorse: "メイショウハリオ",
+                    category: "帝王賞（大井ダート2000m）最終決戦・筆記3",
+                    q: "【メイショウハリオに勝て！】大井の砂塵を蹴り上げるラストスパート！土壌診断において、土の中に含まれる肥料成分（塩類）の総量の目安を測る指標「電気伝導度」をアルファベット2文字で何という？",
+                    acceptedAnswers: ["EC", "ec", "ＥＣ"],
+                    displayAnswer: "EC（電気伝導度）",
+                    exp: "ダート王メイショウハリオをゴール前で差し切った！！「EC（電気伝導度）」が高いほど土の中に溶けている肥料塩類（硝酸態窒素など）が多いことを示し、塩類集積の診断に不可欠です！"
                 }
             ],
             'g1_dubai': [
@@ -2150,6 +2343,7 @@
         let remainingSeconds = 300;
         let isTimeOutLose = false;
         let isInstant18thLose = false;
+        let raceStartTimestamp = 0;
 
         // タイマー一括クリア用ヘルパー
         function clearAllTimers() {
@@ -2202,11 +2396,13 @@
                 'g3': '解放条件：「3勝クラス特別」で1着優勝する',
                 'g3_ibis': '解放条件：「3勝クラス特別」で1着優勝する',
                 'g2': '解放条件：「3勝クラス特別」で1着優勝する',
+                'g2_tulip': '解放条件：「3勝クラス特別」で1着優勝する',
                 'g1_spring': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`,
                 'g1_summer': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`,
                 'g1_autumn': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`,
                 'g1_winter': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`,
-                'g1_japancup': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`
+                'g1_japancup': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`,
+                'g1_teiosho': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`
             };
 
             RACE_CLASSES.forEach((cls, idx) => {
@@ -2502,7 +2698,7 @@
 
             if (cls.id === 'listed') {
                 // リステッド競争は全クラスから問題をランダムに集めてエンドレス出題プールを生成
-                const poolKeys = ['op', '1win', '2win', '3win', 'g3', 'g2', 'g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup', 'g1_dubai', 'g1_hongkong'];
+                const poolKeys = ['op', '1win', '2win', '3win', 'g3', 'g2', 'g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup', 'g1_teiosho', 'g1_dubai', 'g1_hongkong'];
                 poolKeys.forEach(k => {
                     (QUIZ_DATABASE[k] || []).forEach(q => rawQuestions.push(JSON.parse(JSON.stringify(q))));
                 });
@@ -2529,6 +2725,7 @@
             horsePositions = [2, 2, 2, 2];
             isTimeOutLose = false;
             isInstant18thLose = false;
+            raceStartTimestamp = Date.now();
 
             // 画面切り替え
             document.getElementById('home-screen').classList.add('hidden');
@@ -2810,7 +3007,7 @@
             stepIndex++;
             // 問題プールを一周したら再補充して2分間ずっと解けるようにする
             if (stepIndex >= currentQuestions.length) {
-                const poolKeys = ['op', '1win', '2win', '3win', 'g3', 'g2', 'g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup', 'g1_dubai', 'g1_hongkong'];
+                const poolKeys = ['op', '1win', '2win', '3win', 'g3', 'g2', 'g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup', 'g1_teiosho', 'g1_dubai', 'g1_hongkong'];
                 const extra = [];
                 poolKeys.forEach(k => {
                     (QUIZ_DATABASE[k] || []).forEach(q => extra.push(JSON.parse(JSON.stringify(q))));
@@ -3039,9 +3236,9 @@
             // 世界農業知識記念は300秒以内に全10問正解のみ1着優勝、アイビスSDは8秒以内に1問正解のみ1着優勝
             const isRaceWin = (isWorldRace || isIbisRace) ? isPerfectWin : (correctCount >= 2);
             const isG1Win = (isRaceWin && cls.id.startsWith('g1'));
-            const isSeasonalG1 = ['g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup'].includes(cls.id);
+            const isSeasonalG1 = ['g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup', 'g1_teiosho'].includes(cls.id);
             const isOverseasG1 = ['g1_arc', 'g1_dubai', 'g1_hongkong'].includes(cls.id);
-            const isStandardClass = ['op', '1win', '2win', '3win', 'g3', 'g3_ibis', 'g2'].includes(cls.id);
+            const isStandardClass = ['op', '1win', '2win', '3win', 'g3', 'g3_ibis', 'g2', 'g2_tulip'].includes(cls.id);
             const wasDubaiUnlockedBefore = isDubaiUnlocked();
             const wasHkUnlockedBefore = isHongKongUnlocked();
             const wasArcUnlockedBefore = isArcUnlocked();
@@ -3129,6 +3326,12 @@
                         window.saveWorldG1ClearTime(clearTime);
                     }
                     document.getElementById('final-subtext').textContent = `🌍✨ 偉業達成！！世界農業知識記念を${clearTime}秒で全10問パーフェクト制覇！あなたは地球史上最強の農業マスターです！！`;
+                } else if (cls.id === 'g1_japancup' && isPerfectWin) {
+                    const jcClearTime = Math.max(1, Number(((Date.now() - raceStartTimestamp) / 1000).toFixed(1)));
+                    if (window.saveJapanCupClearTime) {
+                        window.saveJapanCupClearTime(jcClearTime);
+                    }
+                    document.getElementById('final-subtext').textContent = `🇯🇵✨ ジャパンカップを${jcClearTime}秒で全3問完全制覇！パドック一番下の「ジャパンカップ タイムランキング」にタイムが記録されます！`;
                 } else if (currentMode === 'career' && currentClassIndex < RACE_CLASSES.length - 1) {
                     const nextCls = RACE_CLASSES[currentClassIndex + 1];
                     if (nextCls.isSecretDubai && !isDubaiUnlockedNow) {
@@ -3247,4 +3450,4 @@
         }
     </script>
 </body>
-</html>    
+</html>
