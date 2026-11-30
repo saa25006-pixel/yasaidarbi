@@ -270,28 +270,28 @@
                     <div class="relative h-6 flex items-center">
                         <div id="runner-0" class="absolute left-2 flex items-center space-x-1">
                             <span class="waku-1 text-[10px] font-bold w-4 h-4 rounded-sm flex items-center justify-center shadow">1</span>
-                            <span class="text-xl sm:text-2xl transform -scale-x-100 inline-block">🐎</span>
+                            <span id="runner-0-visual" class="inline-flex items-center"><span class="text-xl sm:text-2xl transform -scale-x-100 inline-block">🐎</span></span>
                         </div>
                     </div>
                     <!-- 2番馬 -->
                     <div class="relative h-6 flex items-center">
                         <div id="runner-1" class="absolute left-2 flex items-center space-x-1">
                             <span class="waku-2 text-[10px] font-bold w-4 h-4 rounded-sm flex items-center justify-center shadow">2</span>
-                            <span class="text-xl sm:text-2xl transform -scale-x-100 inline-block">🐎</span>
+                            <span id="runner-1-visual" class="inline-flex items-center"></span>
                         </div>
                     </div>
                     <!-- 3番馬 -->
                     <div class="relative h-6 flex items-center">
                         <div id="runner-2" class="absolute left-2 flex items-center space-x-1">
                             <span class="waku-3 text-[10px] font-bold w-4 h-4 rounded-sm flex items-center justify-center shadow">3</span>
-                            <span class="text-xl sm:text-2xl transform -scale-x-100 inline-block">🐎</span>
+                            <span id="runner-2-visual" class="inline-flex items-center"></span>
                         </div>
                     </div>
                     <!-- 4番馬 -->
                     <div class="relative h-6 flex items-center">
                         <div id="runner-3" class="absolute left-2 flex items-center space-x-1">
                             <span class="waku-4 text-[10px] font-bold w-4 h-4 rounded-sm flex items-center justify-center shadow">4</span>
-                            <span class="text-xl sm:text-2xl transform -scale-x-100 inline-block">🐎</span>
+                            <span id="runner-3-visual" class="inline-flex items-center"></span>
                         </div>
                     </div>
                 </div>
@@ -834,6 +834,19 @@
                 const top10 = records.slice(0, 10);
 
                 if (top10.length === 0) {
+                    const localWorldBest = Number(localStorage.getItem('local_world_g1_best') || 0);
+                    if (localWorldBest > 0) {
+                        const myName = (currentUser?.displayName || "あなた（ローカル記録）").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                        listEl.innerHTML = `
+                            <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-amber-50 border-amber-300 font-bold ring-2 ring-purple-500">
+                                <div class="flex items-center space-x-2.5 min-w-0">
+                                    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 text-green-950 font-keiba text-xs flex items-center justify-center shadow shrink-0">1位</span>
+                                    <span class="truncate text-gray-900">${myName}</span>
+                                </div>
+                                <div class="font-keiba text-purple-900 text-sm shrink-0 ml-2">⏱ ${localWorldBest}秒</div>
+                            </div>`;
+                        return;
+                    }
                     listEl.innerHTML = `<div class="text-center text-gray-500 py-4 bg-purple-50/50 rounded-xl border border-dashed border-purple-200">まだ完全制覇者はいません。最初の世界王者を目指そう！</div>`;
                     return;
                 }
@@ -872,11 +885,25 @@
                     `;
                 }).join('');
             }, (error) => {
+                const localWorldBest = Number(localStorage.getItem('local_world_g1_best') || 0);
+                if (localWorldBest > 0) {
+                    const myName = (currentUser?.displayName || "あなた（ローカル記録）").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    listEl.innerHTML = `
+                        <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-amber-50 border-amber-300 font-bold">
+                            <div class="flex items-center space-x-2.5 min-w-0">
+                                <span class="w-7 h-7 rounded-full bg-yellow-400 text-green-950 font-keiba text-xs flex items-center justify-center shrink-0">1位</span>
+                                <span class="truncate text-gray-900">${myName}</span>
+                            </div>
+                            <div class="font-keiba text-purple-900 text-sm shrink-0 ml-2">⏱ ${localWorldBest}秒</div>
+                        </div>
+                        <div class="text-[11px] text-purple-700 text-center pt-1">※全員と競うにはFirebaseルールで public/data を許可してください</div>`;
+                    return;
+                }
                 if (error && error.code === 'permission-denied') {
                     listEl.innerHTML = `
                         <div class="text-center text-gray-600 py-4 px-3 bg-purple-50/60 rounded-xl border border-dashed border-purple-300 space-y-1">
-                            <div class="font-bold text-purple-900">🔒 ランキング表示にはFirestoreルールの設定が必要です</div>
-                            <div class="text-xs text-gray-500">Firebaseコンソールの Firestore Database ＞ ルール で読み書きを許可すると表示されます</div>
+                            <div class="font-bold text-purple-900">🔒 Firestoreルール設定待ち</div>
+                            <div class="text-xs text-gray-500">public/data/{col}/{id} を許可すると全国ランキングが表示されます</div>
                         </div>`;
                 } else {
                     listEl.innerHTML = `<div class="text-center text-gray-400 py-3">ランキングを取得できませんでした</div>`;
@@ -886,8 +913,13 @@
 
         // 世界農業知識記念のクリアタイムを保存（自己ベスト更新時のみ上書き）
         window.saveWorldG1ClearTime = async function(clearSeconds) {
+            const prevLocal = Number(localStorage.getItem('local_world_g1_best') || 0);
+            if (prevLocal === 0 || clearSeconds < prevLocal) {
+                localStorage.setItem('local_world_g1_best', String(clearSeconds));
+            }
             if (!currentUser) {
-                showToast("※Googleログインすると世界ランキングにタイムが記録されます！");
+                subscribeWorldRanking();
+                showToast(`クリアタイム：${clearSeconds}秒（Googleログインで全国ランキングに登録されます）`);
                 return;
             }
             try {
@@ -911,6 +943,7 @@
                 }
             } catch (e) {
                 console.error("Save World Time Error:", e);
+                subscribeWorldRanking();
             }
         };
 
@@ -943,6 +976,19 @@
                 const top10 = records.slice(0, 10);
 
                 if (top10.length === 0) {
+                    const localJcBest = Number(localStorage.getItem('local_jc_g1_best') || 0);
+                    if (localJcBest > 0) {
+                        const myName = (currentUser?.displayName || "あなた（ローカル記録）").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                        listEl.innerHTML = `
+                            <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-amber-50 border-amber-300 font-bold ring-2 ring-red-500">
+                                <div class="flex items-center space-x-2.5 min-w-0">
+                                    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 text-green-950 font-keiba text-xs flex items-center justify-center shadow shrink-0">1位</span>
+                                    <span class="truncate text-gray-900">${myName}</span>
+                                </div>
+                                <div class="font-keiba text-red-800 text-sm shrink-0 ml-2">⏱ ${localJcBest}秒</div>
+                            </div>`;
+                        return;
+                    }
                     listEl.innerHTML = `<div class="text-center text-gray-500 py-4 bg-red-50/50 rounded-xl border border-dashed border-red-200">まだ完全制覇者はいません。東京2400m最速レコードを狙おう！</div>`;
                     return;
                 }
@@ -981,8 +1027,22 @@
                     `;
                 }).join('');
             }, (error) => {
+                const localJcBest = Number(localStorage.getItem('local_jc_g1_best') || 0);
+                if (localJcBest > 0) {
+                    const myName = (currentUser?.displayName || "あなた（ローカル記録）").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    listEl.innerHTML = `
+                        <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-amber-50 border-amber-300 font-bold">
+                            <div class="flex items-center space-x-2.5 min-w-0">
+                                <span class="w-7 h-7 rounded-full bg-yellow-400 text-green-950 font-keiba text-xs flex items-center justify-center shrink-0">1位</span>
+                                <span class="truncate text-gray-900">${myName}</span>
+                            </div>
+                            <div class="font-keiba text-red-800 text-sm shrink-0 ml-2">⏱ ${localJcBest}秒</div>
+                        </div>
+                        <div class="text-[11px] text-red-700 text-center pt-1">※全員と競うにはFirebaseルールで public/data を許可してください</div>`;
+                    return;
+                }
                 if (error && error.code === 'permission-denied') {
-                    listEl.innerHTML = `<div class="text-center text-gray-600 py-4 px-3 bg-red-50/60 rounded-xl border border-dashed border-red-300 text-xs">🔒 Firestoreのpublic/dataルールを設定すると表示されます</div>`;
+                    listEl.innerHTML = `<div class="text-center text-gray-600 py-4 px-3 bg-red-50/60 rounded-xl border border-dashed border-red-300 text-xs">🔒 Firestoreルールで public/data/{col}/{id} を許可すると全国ランキングが表示されます</div>`;
                 } else {
                     listEl.innerHTML = `<div class="text-center text-gray-400 py-3">ランキングを取得できませんでした</div>`;
                 }
@@ -991,8 +1051,13 @@
 
         // ジャパンカップのクリアタイムを保存（自己ベスト更新時のみ上書き）
         window.saveJapanCupClearTime = async function(clearSeconds) {
+            const prevLocal = Number(localStorage.getItem('local_jc_g1_best') || 0);
+            if (prevLocal === 0 || clearSeconds < prevLocal) {
+                localStorage.setItem('local_jc_g1_best', String(clearSeconds));
+            }
             if (!currentUser) {
-                showToast("※Googleログインするとジャパンカップランキングにタイムが記録されます！");
+                subscribeJapanCupRanking();
+                showToast(`クリアタイム：${clearSeconds}秒（Googleログインで全国ランキングに登録されます）`);
                 return;
             }
             try {
@@ -1016,6 +1081,7 @@
                 }
             } catch (e) {
                 console.error("Save JapanCup Time Error:", e);
+                subscribeJapanCupRanking();
             }
         };
 
@@ -1047,6 +1113,19 @@
                 const top10 = records.slice(0, 10);
 
                 if (top10.length === 0) {
+                    const localListedBest = Number(localStorage.getItem('local_listed_best') || 0);
+                    if (localListedBest > 0) {
+                        const myName = (currentUser?.displayName || "あなた（ローカル記録）").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                        listEl.innerHTML = `
+                            <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-amber-50 border-amber-300 font-bold ring-2 ring-amber-500">
+                                <div class="flex items-center space-x-2.5 min-w-0">
+                                    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 text-green-950 font-keiba text-xs flex items-center justify-center shadow shrink-0">1位</span>
+                                    <span class="truncate text-gray-900">${myName}</span>
+                                </div>
+                                <div class="font-keiba text-amber-800 text-sm shrink-0 ml-2">🔥 ${localListedBest}問正解</div>
+                            </div>`;
+                        return;
+                    }
                     listEl.innerHTML = `<div class="text-center text-gray-500 py-4 bg-amber-50/50 rounded-xl border border-dashed border-amber-200">まだ記録がありません。2分間連続正解記録に挑戦しよう！</div>`;
                     return;
                 }
@@ -1085,8 +1164,22 @@
                     `;
                 }).join('');
             }, (error) => {
+                const localListedBest = Number(localStorage.getItem('local_listed_best') || 0);
+                if (localListedBest > 0) {
+                    const myName = (currentUser?.displayName || "あなた（ローカル記録）").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    listEl.innerHTML = `
+                        <div class="flex items-center justify-between px-3 py-2 rounded-xl border bg-amber-50 border-amber-300 font-bold">
+                            <div class="flex items-center space-x-2.5 min-w-0">
+                                <span class="w-7 h-7 rounded-full bg-yellow-400 text-green-950 font-keiba text-xs flex items-center justify-center shrink-0">1位</span>
+                                <span class="truncate text-gray-900">${myName}</span>
+                            </div>
+                            <div class="font-keiba text-amber-800 text-sm shrink-0 ml-2">🔥 ${localListedBest}問正解</div>
+                        </div>
+                        <div class="text-[11px] text-amber-700 text-center pt-1">※全員と競うにはFirebaseルールで public/data を許可してください</div>`;
+                    return;
+                }
                 if (error && error.code === 'permission-denied') {
-                    listEl.innerHTML = `<div class="text-center text-gray-600 py-4 px-3 bg-amber-50/60 rounded-xl border border-dashed border-amber-300 text-xs">🔒 Firestoreのpublic/dataルールを設定すると表示されます</div>`;
+                    listEl.innerHTML = `<div class="text-center text-gray-600 py-4 px-3 bg-amber-50/60 rounded-xl border border-dashed border-amber-300 text-xs">🔒 Firestoreルールで public/data/{col}/{id} を許可すると全国ランキングが表示されます</div>`;
                 } else {
                     listEl.innerHTML = `<div class="text-center text-gray-400 py-3">ランキングを取得できませんでした</div>`;
                 }
@@ -1095,8 +1188,13 @@
 
         // リステッド競争（2分間耐久）の正解数を保存（自己ベスト更新時のみ上書き）
         window.saveListed2MinScore = async function(scoreCount) {
+            const prevLocal = Number(localStorage.getItem('local_listed_best') || 0);
+            if (scoreCount > prevLocal) {
+                localStorage.setItem('local_listed_best', String(scoreCount));
+            }
             if (!currentUser) {
-                showToast("※Googleログインするとリステッドランキングに正解数が記録されます！");
+                subscribeListedRanking();
+                showToast(`今回の記録：${scoreCount}問正解（Googleログインで全国ランキングに登録されます）`);
                 return;
             }
             try {
@@ -1120,6 +1218,7 @@
                 }
             } catch (e) {
                 console.error("Save Listed Score Error:", e);
+                subscribeListedRanking();
             }
         };
 
@@ -2769,35 +2868,78 @@
             renderQuestion();
         }
 
-        // 問題の描画（4択・〇×・筆記の切り替え対応）
+        // 現在の問題を描画
         function renderQuestion() {
-            clearAllTimers();
             isAnswered = false;
+            clearAllTimers();
+            const cls = RACE_CLASSES[currentClassIndex];
+            const qData = currentQuestions[stepIndex];
+
             document.getElementById('step-result-modal').classList.add('hidden');
             document.getElementById('live-commentary-bar').classList.add('hidden');
 
-            const cls = RACE_CLASSES[currentClassIndex];
-            const qData = currentQuestions[stepIndex];
-            let cornerLabel = "";
-            if (cls.id === 'listed') {
-                cornerLabel = `2分間エンドレス耐久戦（連続第 ${stepIndex + 1} 問目）`;
-                document.getElementById('race-subtitle').textContent = `${cornerLabel} - 現在 ${correctCount} 問正解！`;
-            } else if (cls.id === 'g3_ibis') {
-                cornerLabel = "新潟芝1000m・直線一気の電撃戦（制限時間8秒）";
-                document.getElementById('race-subtitle').textContent = `${cornerLabel} - ${stepIndex + 1} / ${currentQuestions.length} 問目`;
-            } else if (cls.id === 'g1_world') {
-                cornerLabel = stepIndex < 3 ? "序盤の先行争い" : (stepIndex < 7 ? "向正面〜第3コーナー" : (stepIndex < 9 ? "第4コーナー大外進出" : "最後の直線・運命の第10問"));
-                document.getElementById('race-subtitle').textContent = `${cornerLabel} - ${stepIndex + 1} / ${currentQuestions.length} 問目`;
-            } else {
-                const cornerNames = ["第1コーナー（序盤戦）", "第3コーナー（中盤の攻防）", "最後の直線（運命のゴール前）"];
-                cornerLabel = cornerNames[stepIndex] || "直線攻防";
-                document.getElementById('race-subtitle').textContent = `${cornerLabel} - ${stepIndex + 1} / ${currentQuestions.length} 問目`;
-            }
-            document.getElementById('race-score-display').textContent = `${correctCount}勝 ${stepIndex - correctCount}敗`;
+            const cornerNames = ["第1コーナー（序盤戦）", "第3コーナー（中盤戦）", "第4コーナー〜最後の直線！"];
+            const cornerLabel = cls.id === 'listed'
+                ? "🔥 2分間エンドレス耐久戦（連続出題中！）"
+                : (cls.id === 'g1_world'
+                    ? (stepIndex === 9 ? "最終直線・世界頂上決戦！" : `世界戦 第${stepIndex + 1}関門`)
+                    : (cornerNames[stepIndex] || "最後の直線！"));
+            const stepLabel = cls.id === 'listed'
+                ? `${stepIndex + 1} 問目（現在 ${correctCount}問正解）`
+                : `${stepIndex + 1} / ${currentQuestions.length} 問目`;
+            document.getElementById('race-subtitle').textContent = `${cornerLabel} - ${stepLabel}`;
+            document.getElementById('race-score-display').textContent = cls.id === 'listed'
+                ? `${correctCount}問正解`
+                : `${correctCount}勝 ${stepIndex - correctCount}敗`;
+
             document.getElementById('question-category').textContent = qData.category;
             document.getElementById('question-text').textContent = qData.q;
 
-            // 馬の位置リセット・アニメーション開始
+            // 馬の位置リセット・アニメーション開始（1番馬＝愛馬、2〜4番馬＝ランダム毛色＆メンコの競走馬図）
+            const coatKeys = Object.keys(COAT_META);
+            const menkoKeys = Object.keys(MENKO_META);
+            const createRandomRivalProfile = () => ({
+                coat: coatKeys[Math.floor(Math.random() * coatKeys.length)],
+                hasMenko: Math.random() < 0.65,
+                menkoColor: menkoKeys[Math.floor(Math.random() * menkoKeys.length)]
+            });
+
+            const runner0Visual = document.getElementById('runner-0-visual');
+            if (runner0Visual) {
+                if (window.customHorseProfile) {
+                    const hp = window.customHorseProfile;
+                    const safeHorseName = (hp.name || '愛馬').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    runner0Visual.innerHTML = `
+                        <span class="inline-flex items-center space-x-1 bg-black/60 pr-1.5 pl-0.5 py-0.5 rounded-full border border-yellow-400 shadow">
+                            ${buildHorseHeadSvg(hp, 22)}
+                            <span class="text-[10px] font-bold text-yellow-200 whitespace-nowrap">${safeHorseName}</span>
+                        </span>`;
+                } else {
+                    const defaultMyHorse = createRandomRivalProfile();
+                    runner0Visual.innerHTML = `
+                        <span class="inline-flex items-center bg-black/45 p-0.5 rounded-full border border-white/60 shadow">
+                            ${buildHorseHeadSvg(defaultMyHorse, 22)}
+                        </span>`;
+                }
+            }
+
+            for (let i = 1; i < 4; i++) {
+                const rVis = document.getElementById(`runner-${i}-visual`);
+                if (rVis) {
+                    const rivalProfile = createRandomRivalProfile();
+                    const isFinalBossLane = (i === 1 && qData.rivalHorse);
+                    const safeRivalName = isFinalBossLane ? qData.rivalHorse.replace(/</g, '&lt;').replace(/>/g, '&gt;') : '';
+                    rVis.innerHTML = isFinalBossLane
+                        ? `<span class="inline-flex items-center space-x-1 bg-red-950/80 pr-1.5 pl-0.5 py-0.5 rounded-full border border-red-400 shadow">
+                               ${buildHorseHeadSvg(rivalProfile, 22)}
+                               <span class="text-[10px] font-bold text-red-200 whitespace-nowrap">${safeRivalName}</span>
+                           </span>`
+                        : `<span class="inline-flex items-center bg-black/45 p-0.5 rounded-full border border-white/40 shadow">
+                               ${buildHorseHeadSvg(rivalProfile, 22)}
+                           </span>`;
+                }
+            }
+
             for (let i = 0; i < 4; i++) {
                 const runner = document.getElementById(`runner-${i}`);
                 if (runner) {
@@ -3450,4 +3592,4 @@
         }
     </script>
 </body>
-</html>
+</html>             
