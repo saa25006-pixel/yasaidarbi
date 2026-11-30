@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>農業ダービー | 競馬風 農業クイズアプリ</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐎</text></svg>">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
@@ -84,94 +85,130 @@
                 </div>
             </div>
 
-            <!-- Googleログイン / プロフィール表示 -->
+            <!-- Google認証＆クラウド戦績エリア -->
             <div class="flex items-center space-x-2">
-                <button id="login-btn" class="bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow flex items-center space-x-2 transition">
+                <button id="login-btn" class="bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs px-3 py-2 rounded-xl shadow flex items-center space-x-1.5 transition">
                     <i class="fa-brands fa-google text-red-500"></i>
-                    <span>Googleでログイン</span>
+                    <span>Googleログイン</span>
                 </button>
-
-                <div id="user-profile" class="hidden flex items-center space-x-2 bg-green-800/80 border border-green-600 px-3 py-1.5 rounded-lg">
-                    <img id="user-avatar" src="https://placehold.co/40x40/16a34a/ffffff?text=J" alt="Avatar" class="w-7 h-7 rounded-full border border-yellow-400">
-                    <span id="user-name" class="text-xs font-bold text-white max-w-[100px] truncate">騎手</span>
-                    <button id="logout-btn" class="text-xs bg-red-600 hover:bg-red-500 text-white px-2 py-1 rounded transition">
-                        ログアウト
-                    </button>
+                <div id="user-profile" class="hidden flex items-center space-x-2 bg-green-900/90 border border-green-700 px-2.5 py-1.5 rounded-xl">
+                    <img id="user-avatar" src="https://placehold.co/40x40/16a34a/ffffff?text=J" alt="avatar" class="w-6 h-6 rounded-full border border-yellow-400">
+                    <span id="user-name" class="text-xs font-bold text-yellow-200 max-w-[90px] truncate">騎手</span>
+                    <button id="logout-btn" class="text-[10px] bg-red-600 hover:bg-red-500 text-white px-2 py-0.5 rounded font-bold">ログアウト</button>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- メインコンテンツ -->
-    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
+    <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 space-y-5">
 
-        <!-- 1. ホーム画面（パドック・レース選択） -->
-        <section id="home-screen" class="space-y-6">
-            <!-- 騎手戦績ボード -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-green-700 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div>
-                    <div class="flex items-center space-x-2">
-                        <span class="bg-green-800 text-yellow-300 font-keiba text-xs px-2.5 py-0.5 rounded">JOCKEY STATS</span>
-                        <span id="cloud-status" class="text-xs text-gray-500">※Googleログインで戦績をクラウド保存</span>
+        <!-- 1. パドック（ホーム画面） -->
+        <section id="home-screen" class="space-y-5">
+            <!-- ステータス＆キャリアモード出走カード -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-md border-2 border-green-700 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="space-y-1 text-center md:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-green-100 text-green-900 px-3 py-1 rounded-full text-xs font-bold">
+                        <span>🏇 農業クイズ × 競馬レース</span>
                     </div>
-                    <h2 class="font-bold text-base sm:text-lg text-gray-900 mt-1">あなたの通算レース成績</h2>
+                    <h2 class="font-keiba text-xl sm:text-2xl text-green-950">パドック（出走レース選択）</h2>
+                    <p id="cloud-status" class="text-xs text-gray-500">※Googleログインで戦績をクラウド保存</p>
                 </div>
-                <div class="flex items-center space-x-4 sm:space-x-6 bg-green-50 px-5 py-2.5 rounded-xl border border-green-200">
-                    <div class="text-center">
-                        <div class="text-[11px] text-gray-500 font-bold">出走数</div>
-                        <div id="stat-races" class="font-keiba text-lg sm:text-xl text-gray-800">0戦</div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <div class="bg-amber-50 border border-amber-300 px-3 py-2 rounded-xl text-center">
+                        <div class="text-[10px] text-gray-500 font-bold">出走数</div>
+                        <div id="stat-races" class="font-keiba text-sm sm:text-base text-gray-900">0戦</div>
                     </div>
-                    <div class="h-8 w-px bg-green-200"></div>
-                    <div class="text-center">
-                        <div class="text-[11px] text-gray-500 font-bold">1着優勝</div>
-                        <div id="stat-wins" class="font-keiba text-lg sm:text-xl text-red-600">0勝</div>
+                    <div class="bg-red-50 border border-red-300 px-3 py-2 rounded-xl text-center">
+                        <div class="text-[10px] text-gray-500 font-bold">1着優勝</div>
+                        <div id="stat-wins" class="font-keiba text-sm sm:text-base text-red-600">0勝</div>
                     </div>
-                    <div class="h-8 w-px bg-green-200"></div>
-                    <div class="text-center">
-                        <div class="text-[11px] text-gray-500 font-bold">G1制覇</div>
-                        <div id="stat-g1" class="font-keiba text-lg sm:text-xl text-amber-600">0回</div>
+                    <div class="bg-yellow-50 border border-yellow-400 px-3 py-2 rounded-xl text-center">
+                        <div class="text-[10px] text-gray-500 font-bold">G1制覇</div>
+                        <div id="stat-g1" class="font-keiba text-sm sm:text-base text-amber-600">0回</div>
                     </div>
+                    <button onclick="startCareerMode()" class="bg-gradient-to-r from-green-700 to-emerald-600 hover:from-green-600 hover:to-emerald-500 text-white font-keiba text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg transition transform active:scale-95">
+                        🚀 OPから順番に出走
+                    </button>
                 </div>
             </div>
 
-            <!-- ステップアップ出走バナー（OP → G1制覇モード） -->
-            <div class="bg-gradient-to-r from-green-900 via-emerald-800 to-green-900 rounded-2xl p-5 sm:p-6 text-white shadow-xl border-2 border-yellow-400 flex flex-col md:flex-row items-center justify-between gap-4">
-                <div class="space-y-1 text-center md:text-left">
-                    <span class="inline-block bg-yellow-400 text-green-950 font-keiba text-xs px-3 py-0.5 rounded-full">STEP-UP CHALLENGE</span>
-                    <h2 class="font-keiba text-xl sm:text-2xl text-white">OPから勝ち上がり！G1完全制覇モード</h2>
-                    <p class="text-xs sm:text-sm text-green-100">
-                        簡単な「OP（オープン）」からスタートし、1着を重ねて最高峰の「G1（春・夏・秋・冬・海外）」制覇を目指そう！
-                    </p>
+            <!-- 登録済み愛馬バナー（G1解放＆登録後に表示） -->
+            <div id="my-horse-banner" class="hidden bg-gradient-to-r from-green-900 to-emerald-800 text-white rounded-2xl p-4 shadow-md border-2 border-yellow-400 flex items-center justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                    <div id="banner-horse-visual" class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center border border-yellow-300 shrink-0"></div>
+                    <div>
+                        <span class="bg-yellow-400 text-green-950 font-keiba text-[10px] px-2 py-0.5 rounded">G1登録愛馬</span>
+                        <div id="banner-horse-name" class="font-keiba text-base sm:text-lg text-yellow-200">アグリインパクト</div>
+                        <div id="banner-horse-details" class="text-xs text-green-100">毛色：黒毛 / メンコあり（赤）</div>
+                    </div>
                 </div>
-                <button onclick="startCareerMode()" class="bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-green-950 font-keiba text-base sm:text-lg px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 shrink-0">
-                    🐎 出走登録する！
+                <button onclick="openHorseCreatorModal(null, 'single')" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3 py-2 rounded-xl border border-white/40 transition shrink-0">
+                    ✏️ 愛馬を再カスタム
                 </button>
             </div>
 
-            <!-- クラス別単発レース選択グリッド -->
-            <div>
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-keiba text-base sm:text-lg text-green-950 flex items-center">
-                        <i class="fa-solid fa-flag-checkered text-green-700 mr-2"></i> レースを選んで単発出走
-                    </h3>
-                    <span class="text-xs text-gray-500">4択・〇×・筆記で完全制覇を目指せ！</span>
+            <!-- オンライン通信対戦（1vs1 マッチレース）パネル -->
+            <div class="bg-gradient-to-r from-red-950 via-rose-900 to-red-950 text-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-yellow-500 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center space-x-2 mb-1">
+                        <span class="bg-yellow-400 text-red-950 font-keiba text-xs px-2.5 py-0.5 rounded">ONLINE 1vs1</span>
+                        <h3 class="font-keiba text-base sm:text-lg text-yellow-300">⚔️ オンライン通信対戦（マッチレース）</h3>
+                    </div>
+                    <p class="text-xs text-rose-100">4桁の合言葉で友達や全国の騎手とリアルタイム並走バトル（全5問勝負）！</p>
                 </div>
-                <div id="class-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                    <!-- JSで動的にカードを生成 -->
+                <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
+                    <button onclick="createPvpRoom()" class="bg-yellow-400 hover:bg-yellow-300 text-red-950 font-keiba text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition transform active:scale-95">
+                        🏠 対戦ルーム作成
+                    </button>
+                    <div class="flex items-center bg-white rounded-xl overflow-hidden border-2 border-yellow-400">
+                        <input type="text" id="pvp-join-code-input" maxlength="4" placeholder="4桁合言葉" class="w-24 px-3 py-2 text-gray-900 font-keiba text-sm text-center outline-none">
+                        <button onclick="joinPvpRoom()" class="bg-red-600 hover:bg-red-500 text-white font-keiba text-xs sm:text-sm px-3.5 py-2.5 transition">
+                            参戦！
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- 世界農業知識記念 クリアタイムランキング（ホーム画面の一番下） -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-purple-700">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-purple-100 pb-2">
-                    <div class="flex items-center space-x-2">
-                        <span class="bg-purple-800 text-yellow-300 font-keiba text-xs px-2.5 py-1 rounded">WORLD G1 RANKING</span>
-                        <h3 class="font-keiba text-base sm:text-lg text-purple-950">🌍 世界農業知識記念 クリアタイムランキング</h3>
-                    </div>
-                    <span class="text-xs text-gray-500">※Googleログイン＆全10問完全制覇で自動記録</span>
+            <!-- レースクラス一覧グリッド -->
+            <div>
+                <h3 class="font-keiba text-base sm:text-lg text-green-950 mb-3 flex items-center">
+                    <i class="fa-solid fa-trophy text-yellow-500 mr-2"></i> 出走レース一覧（クラス選択）
+                </h3>
+                <div id="class-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- JSで動的にカード生成 -->
                 </div>
-                <div id="world-ranking-list" class="space-y-2 text-xs sm:text-sm">
-                    <div class="text-center text-gray-400 py-4">ランキングを読み込み中...</div>
+            </div>
+
+            <!-- 世界農業知識記念 クリアタイムランキング＆リステッド競争 2分間正解数ランキング -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- 世界農業知識記念 クリアタイムランキング -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-purple-700">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-purple-100 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-purple-800 text-yellow-300 font-keiba text-xs px-2.5 py-1 rounded">WORLD G1 RANKING</span>
+                            <h3 class="font-keiba text-sm sm:text-base text-purple-950">🌍 世界農業知識記念 タイムランキング</h3>
+                        </div>
+                        <span class="text-[11px] text-gray-500">※全10問完全制覇で自動記録</span>
+                    </div>
+                    <div id="world-ranking-list" class="space-y-2 text-xs sm:text-sm">
+                        <div class="text-center text-gray-400 py-4">ランキングを読み込み中...</div>
+                    </div>
+                </div>
+
+                <!-- リステッド競争（2分間耐久）正解数ランキング -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-amber-600">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-amber-100 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-amber-600 text-white font-keiba text-xs px-2.5 py-1 rounded">LISTED 2MIN RANKING</span>
+                            <h3 class="font-keiba text-sm sm:text-base text-amber-950">🔥 リステッド（2分間）正解数ランキング</h3>
+                        </div>
+                        <span class="text-[11px] text-gray-500">※120秒間の最多正解数を記録</span>
+                    </div>
+                    <div id="listed-ranking-list" class="space-y-2 text-xs sm:text-sm">
+                        <div class="text-center text-gray-400 py-4">ランキングを読み込み中...</div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -316,42 +353,249 @@
             </div>
         </section>
 
-        <!-- 3. 最終結果画面（確定着順・表彰式） -->
-        <section id="final-result-screen" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-xl border-4 border-yellow-500 text-center space-y-6">
+        <!-- 3. 最終結果画面（レース確定リザルト） -->
+        <section id="final-result-screen" class="hidden bg-white rounded-2xl shadow-xl border-4 border-yellow-500 p-6 sm:p-8 text-center space-y-5">
+            <div id="final-trophy" class="text-5xl sm:text-6xl">🏆</div>
             <div>
-                <span id="final-grade-label" class="inline-block bg-green-900 text-yellow-300 font-keiba text-xs sm:text-sm px-3 py-1 rounded-full mb-2">
-                    OP オープン特別 結果
-                </span>
-                <div id="final-trophy" class="text-5xl sm:text-6xl my-2">🏆</div>
                 <h2 id="final-headline" class="font-keiba text-2xl sm:text-4xl text-red-600 mb-2">総合1位優勝！おめでとう！</h2>
-                <p id="final-subtext" class="text-sm sm:text-base text-gray-600 max-w-xl mx-auto">
-                    素晴らしい騎乗でした！
-                </p>
+                <div class="inline-block bg-gray-900 text-white px-5 py-2 rounded-xl border-2 border-yellow-400 shadow">
+                    <span class="text-xs text-gray-300 block">確定着順</span>
+                    <span id="final-rank-display" class="font-keiba text-3xl text-red-500">1位（優勝）</span>
+                </div>
+            </div>
+            <p id="final-subtext" class="text-sm sm:text-base text-gray-700 max-w-xl mx-auto leading-relaxed">
+                素晴らしい騎乗でした！
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button id="step-up-btn" class="hidden bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-keiba px-6 py-3.5 rounded-xl shadow-lg transition transform active:scale-95">
+                    次のクラスへ進む！
+                </button>
+                <button onclick="setupRace()" class="bg-green-700 hover:bg-green-600 text-white font-keiba px-5 py-3.5 rounded-xl shadow transition">
+                    <i class="fa-solid fa-rotate-right mr-1"></i> 同じレースに再出走
+                </button>
+                <button onclick="returnHome()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-5 py-3.5 rounded-xl transition">
+                    パドックへ戻る
+                </button>
+            </div>
+        </section>
+
+        <!-- 愛馬カスタマイズモーダル（G1出走前の馬体・メンコ・名前登録） -->
+        <div id="horse-creator-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 border-4 border-yellow-500 shadow-2xl space-y-4 my-auto">
+                <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+                    <div>
+                        <span class="bg-red-600 text-white font-keiba text-[10px] px-2 py-0.5 rounded">G1 ENTRY REGISTRATION</span>
+                        <h3 class="font-keiba text-lg sm:text-xl text-green-950 mt-0.5">🐎 G1出走愛馬メイキング</h3>
+                    </div>
+                    <button onclick="closeHorseCreatorModal()" class="text-gray-400 hover:text-gray-700 text-xl px-2">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- ライブプレビュー -->
+                <div class="bg-gradient-to-r from-green-800 to-emerald-700 rounded-xl p-4 text-white flex items-center justify-between border-2 border-green-950">
+                    <div>
+                        <div class="text-[11px] text-yellow-300 font-bold">パドック・プレビュー</div>
+                        <div id="preview-horse-name" class="font-keiba text-lg text-white mt-0.5">アグリキング</div>
+                        <div id="preview-horse-spec" class="text-xs text-green-100 mt-0.5">黒鹿毛 / メンコ：あり（赤）</div>
+                    </div>
+                    <div id="preview-horse-svg" class="w-16 h-16 bg-white/15 rounded-xl flex items-center justify-center border border-white/30"></div>
+                </div>
+
+                <!-- 1. 毛色選択 -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1.5">① 毛色（コートカラー）を選択</label>
+                    <div class="grid grid-cols-4 gap-2" id="coat-selector">
+                        <button type="button" onclick="selectCoat('kurokage')" data-coat="kurokage" class="coat-btn border-2 border-green-600 bg-green-50 p-2 rounded-xl text-center transition">
+                            <span class="block w-5 h-5 rounded-full mx-auto mb-1 bg-stone-900 border border-gray-400"></span>
+                            <span class="text-xs font-bold text-gray-900">黒毛</span>
+                        </button>
+                        <button type="button" onclick="selectCoat('ashige')" data-coat="ashige" class="coat-btn border-2 border-gray-200 p-2 rounded-xl text-center transition">
+                            <span class="block w-5 h-5 rounded-full mx-auto mb-1 bg-slate-300 border border-gray-400"></span>
+                            <span class="text-xs font-bold text-gray-900">芦毛</span>
+                        </button>
+                        <button type="button" onclick="selectCoat('kurige')" data-coat="kurige" class="coat-btn border-2 border-gray-200 p-2 rounded-xl text-center transition">
+                            <span class="block w-5 h-5 rounded-full mx-auto mb-1 bg-amber-700 border border-amber-900"></span>
+                            <span class="text-xs font-bold text-gray-900">栗毛</span>
+                        </button>
+                        <button type="button" onclick="selectCoat('shiroge')" data-coat="shiroge" class="coat-btn border-2 border-gray-200 p-2 rounded-xl text-center transition">
+                            <span class="block w-5 h-5 rounded-full mx-auto mb-1 bg-white border border-gray-400"></span>
+                            <span class="text-xs font-bold text-gray-900">白毛</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. メンコ有無選択 -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1.5">② 競馬のメンコ（覆面）</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="menko-yes-btn" onclick="selectMenkoHas(true)" class="border-2 border-green-600 bg-green-50 py-2 px-3 rounded-xl font-bold text-xs text-gray-900">
+                            🎭 メンコあり
+                        </button>
+                        <button type="button" id="menko-no-btn" onclick="selectMenkoHas(false)" class="border-2 border-gray-200 py-2 px-3 rounded-xl font-bold text-xs text-gray-700">
+                            🐴 メンコなし（素顔）
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. メンコ色選択（ありの場合のみ表示） -->
+                <div id="menko-color-section">
+                    <label class="block text-xs font-bold text-gray-700 mb-1.5">③ メンコの色を選択</label>
+                    <div class="grid grid-cols-6 gap-1.5">
+                        <button type="button" onclick="selectMenkoColor('red')" data-mcolor="red" class="mcolor-btn border-2 border-green-600 p-1.5 rounded-lg text-center">
+                            <span class="block w-5 h-5 rounded-full mx-auto bg-red-600"></span>
+                            <span class="text-[10px] font-bold">赤</span>
+                        </button>
+                        <button type="button" onclick="selectMenkoColor('blue')" data-mcolor="blue" class="mcolor-btn border-2 border-gray-200 p-1.5 rounded-lg text-center">
+                            <span class="block w-5 h-5 rounded-full mx-auto bg-blue-600"></span>
+                            <span class="text-[10px] font-bold">青</span>
+                        </button>
+                        <button type="button" onclick="selectMenkoColor('yellow')" data-mcolor="yellow" class="mcolor-btn border-2 border-gray-200 p-1.5 rounded-lg text-center">
+                            <span class="block w-5 h-5 rounded-full mx-auto bg-yellow-400"></span>
+                            <span class="text-[10px] font-bold">黄</span>
+                        </button>
+                        <button type="button" onclick="selectMenkoColor('green')" data-mcolor="green" class="mcolor-btn border-2 border-gray-200 p-1.5 rounded-lg text-center">
+                            <span class="block w-5 h-5 rounded-full mx-auto bg-green-600"></span>
+                            <span class="text-[10px] font-bold">緑</span>
+                        </button>
+                        <button type="button" onclick="selectMenkoColor('pink')" data-mcolor="pink" class="mcolor-btn border-2 border-gray-200 p-1.5 rounded-lg text-center">
+                            <span class="block w-5 h-5 rounded-full mx-auto bg-pink-500"></span>
+                            <span class="text-[10px] font-bold">桃</span>
+                        </button>
+                        <button type="button" onclick="selectMenkoColor('black')" data-mcolor="black" class="mcolor-btn border-2 border-gray-200 p-1.5 rounded-lg text-center">
+                            <span class="block w-5 h-5 rounded-full mx-auto bg-gray-900"></span>
+                            <span class="text-[10px] font-bold">黒</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. 馬名入力 -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">④ 競走馬の名前を決定（カタカナ・ひらがな・英数字）</label>
+                    <input type="text" id="custom-horse-name-input" maxlength="14" placeholder="例：アグリインパクト" oninput="updateHorsePreview()" class="w-full border-2 border-gray-300 focus:border-green-600 rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none">
+                </div>
+
+                <div class="pt-1 flex gap-2">
+                    <button type="button" onclick="confirmHorseRegistration()" class="flex-grow bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-keiba py-3 rounded-xl shadow-lg transition transform active:scale-95">
+                        🐎 この愛馬を登録して出走する！
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. オンライン対戦ロビー＆対戦レース画面 -->
+        <section id="pvp-screen" class="hidden bg-white rounded-2xl shadow-xl border-2 border-red-800 overflow-hidden">
+            <!-- 対戦ヘッダー -->
+            <div class="bg-gradient-to-r from-red-950 via-rose-900 to-red-950 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b-2 border-yellow-400">
+                <div class="flex items-center space-x-2.5">
+                    <span class="bg-yellow-400 text-red-950 font-keiba text-xs px-2.5 py-1 rounded shadow">1vs1 通信対戦</span>
+                    <div>
+                        <h2 class="font-keiba text-base sm:text-lg text-yellow-300 leading-tight">合言葉：<span id="pvp-display-room-id" class="tracking-widest">----</span></h2>
+                        <p id="pvp-status-subtitle" class="text-xs text-rose-200">対戦相手の入室を待っています...</p>
+                    </div>
+                </div>
+                <button onclick="leavePvpRoom()" class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-200 px-3 py-1.5 rounded-lg border border-gray-600 transition">
+                    退室する
+                </button>
             </div>
 
-            <!-- 掲示板風スコアボード -->
-            <div class="bg-gray-900 text-white max-w-md mx-auto rounded-2xl p-5 border-2 border-gray-700 shadow-inner">
-                <div class="text-xs text-yellow-400 font-keiba tracking-widest mb-3 border-b border-gray-700 pb-1">OFFICIAL RESULT / 確定掲示板</div>
-                <div class="flex justify-around items-center">
-                    <div>
-                        <div class="text-xs text-gray-400">最終着順</div>
-                        <div id="final-rank-display" class="font-keiba text-3xl text-red-500">1位</div>
+            <!-- 待機ロビーパネル -->
+            <div id="pvp-lobby-panel" class="p-6 text-center space-y-5 bg-rose-50/40">
+                <div class="inline-block bg-white border-2 border-red-600 rounded-2xl px-6 py-4 shadow-md">
+                    <div class="text-xs font-bold text-gray-500">対戦相手に合言葉を伝えてください</div>
+                    <div id="pvp-lobby-code" class="font-keiba text-4xl sm:text-5xl text-red-600 tracking-widest my-1">----</div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                    <!-- 1枠：ホスト -->
+                    <div class="bg-white p-4 rounded-xl border-2 border-blue-500 shadow-sm flex items-center space-x-3">
+                        <div id="pvp-host-svg" class="w-12 h-12 rounded-lg bg-green-900 flex items-center justify-center shrink-0"></div>
+                        <div class="text-left min-w-0">
+                            <span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">1番枠（ホスト）</span>
+                            <div id="pvp-host-name" class="font-keiba text-sm sm:text-base text-gray-900 truncate mt-0.5">待機中...</div>
+                            <div id="pvp-host-horse" class="text-xs text-gray-500 truncate">愛馬未設定</div>
+                        </div>
                     </div>
-                    <div class="h-10 w-px bg-gray-700"></div>
-                    <div>
-                        <div class="text-xs text-gray-400">正解数</div>
-                        <div id="final-score-display" class="font-keiba text-2xl text-white">3 / 3 問</div>
+                    <!-- 2枠：チャレンジャー -->
+                    <div class="bg-white p-4 rounded-xl border-2 border-red-500 shadow-sm flex items-center space-x-3">
+                        <div id="pvp-guest-svg" class="w-12 h-12 rounded-lg bg-gray-200 flex items-center justify-center shrink-0 text-gray-400 font-bold">?</div>
+                        <div class="text-left min-w-0">
+                            <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">2番枠（チャレンジャー）</span>
+                            <div id="pvp-guest-name" class="font-keiba text-sm sm:text-base text-gray-500 truncate mt-0.5">対戦相手を待機中...</div>
+                            <div id="pvp-guest-horse" class="text-xs text-gray-400 truncate">---</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pvp-host-controls" class="hidden pt-2">
+                    <button id="pvp-start-btn" onclick="startPvpMatch()" disabled class="bg-gradient-to-r from-red-600 to-amber-600 disabled:opacity-40 text-white font-keiba text-base sm:text-lg px-8 py-3.5 rounded-xl shadow-lg transition transform active:scale-95">
+                        🔔 対戦相手の参加待ち...
+                    </button>
+                </div>
+                <div id="pvp-guest-wait-msg" class="hidden text-sm font-bold text-red-800 animate-pulse">
+                    ホストがレースを開始するのを待っています...
+                </div>
+            </div>
+
+            <!-- 対戦中の芝コース＆問題エリア -->
+            <div id="pvp-battle-panel" class="hidden">
+                <!-- リアルタイム2頭並走芝コース -->
+                <div class="relative turf-track h-32 border-b-4 border-amber-800 overflow-hidden px-3 py-2 flex flex-col justify-around">
+                    <div class="absolute top-0 bottom-0 right-[14%] w-1.5 bg-red-600 border-x border-white z-10 flex items-start justify-center pt-1">
+                        <span class="bg-red-600 text-white text-[9px] font-keiba px-1 rounded">GOAL</span>
+                    </div>
+                    <!-- ホスト馬レーン -->
+                    <div class="relative h-10 flex items-center border-b border-white/20">
+                        <div id="pvp-runner-host" class="absolute left-[4%] transition-all duration-700 flex items-center space-x-1.5 bg-black/55 px-2 py-0.5 rounded-full border border-blue-400">
+                            <span id="pvp-lane-host-icon" class="w-6 h-6 inline-flex items-center justify-center"></span>
+                            <span id="pvp-lane-host-label" class="text-[11px] font-bold text-white whitespace-nowrap">1枠 (0勝)</span>
+                        </div>
+                    </div>
+                    <!-- ゲスト馬レーン -->
+                    <div class="relative h-10 flex items-center">
+                        <div id="pvp-runner-guest" class="absolute left-[4%] transition-all duration-700 flex items-center space-x-1.5 bg-black/55 px-2 py-0.5 rounded-full border border-red-400">
+                            <span id="pvp-lane-guest-icon" class="w-6 h-6 inline-flex items-center justify-center"></span>
+                            <span id="pvp-lane-guest-label" class="text-[11px] font-bold text-white whitespace-nowrap">2枠 (0勝)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 対戦問題表示 -->
+                <div class="p-4 sm:p-6 bg-amber-50/50 space-y-4">
+                    <div class="bg-white p-4 rounded-xl border-2 border-red-700 shadow-sm">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span id="pvp-q-progress" class="bg-red-700 text-white font-keiba text-xs px-2.5 py-0.5 rounded">第1問 / 全5問</span>
+                            <span id="pvp-q-category" class="text-xs font-bold text-red-700">カテゴリー</span>
+                        </div>
+                        <p id="pvp-q-text" class="text-base sm:text-lg font-bold text-gray-900 leading-relaxed">問題文</p>
+                    </div>
+
+                    <!-- 対戦回答エリア -->
+                    <div id="pvp-choices-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                    <div id="pvp-written-box" class="hidden bg-white p-4 rounded-xl border-2 border-red-600 flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="pvp-written-input" placeholder="答えを入力して送信！" class="flex-grow border-2 border-gray-300 focus:border-red-600 rounded-lg px-4 py-3 text-base font-bold outline-none">
+                        <button id="pvp-written-btn" onclick="submitPvpWritten()" class="bg-red-600 hover:bg-red-500 text-white font-keiba px-6 py-3 rounded-lg shadow transition shrink-0">
+                            🐎 回答送信！
+                        </button>
+                    </div>
+
+                    <div id="pvp-wait-opponent-banner" class="hidden bg-gray-900 text-yellow-300 p-4 rounded-xl text-center font-bold text-sm border-2 border-yellow-400">
+                        <span id="pvp-my-step-feedback">回答完了！</span> 対戦相手の回答を待っています...
                     </div>
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row justify-center gap-3">
-                <button id="step-up-btn" onclick="proceedNextClass()" class="hidden bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-keiba px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
-                    次のクラスへ昇格する！ <i class="fa-solid fa-angles-right ml-1"></i>
-                </button>
-                <button onclick="returnHome()" class="bg-green-800 hover:bg-green-700 text-white font-bold px-6 py-3.5 rounded-xl shadow transition">
-                    <i class="fa-solid fa-house mr-1"></i> パドック（ホーム）へ戻る
-                </button>
+            <!-- 対戦最終結果パネル -->
+            <div id="pvp-result-panel" class="hidden p-6 sm:p-8 text-center space-y-4 bg-gradient-to-b from-amber-50 to-white">
+                <div id="pvp-result-trophy" class="text-5xl">🏆</div>
+                <h3 id="pvp-result-headline" class="font-keiba text-2xl sm:text-3xl text-red-600">1着優勝！！マッチレース制覇！</h3>
+                <p id="pvp-result-detail" class="text-sm sm:text-base text-gray-700 font-bold">スコア結果</p>
+                <div class="pt-2">
+                    <button onclick="leavePvpRoom()" class="bg-green-700 hover:bg-green-600 text-white font-keiba px-6 py-3 rounded-xl shadow-lg transition">
+                        パドックへ戻る
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -365,7 +609,7 @@
     <!-- Firebase SDK & アプリケーションロジック -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, increment, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ご提示いただいたFirebase設定
@@ -384,14 +628,39 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
         const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+
+        // ページを閉じて開き直してもログイン状態をブラウザに保持する設定
+        setPersistence(auth, browserLocalPersistence).catch((err) => {
+            console.warn("Persistence warning:", err);
+        });
+
+        // リダイレクトログインからの復帰結果を取得
+        getRedirectResult(auth).then((result) => {
+            if (result && result.user) {
+                showToast("Googleアカウントでログインしました！");
+            }
+        }).catch((error) => {
+            console.error("Redirect Login Error:", error);
+        });
 
         const appId = "kuizuapuri";
         let currentUser = null;
+        window.classWinsStatus = {
+            op: false,
+            '1win': false,
+            '2win': false,
+            '3win': false,
+            g3: false,
+            g2: false
+        };
+        window.customHorseProfile = null;
         window.perfectG1Status = {
             g1_spring: false,
             g1_summer: false,
             g1_autumn: false,
             g1_winter: false,
+            g1_japancup: false,
             g1_dubai: false,
             g1_hongkong: false,
             g1_arc: false,
@@ -425,7 +694,14 @@
                     showToast("Googleアカウントでログインしました！");
                 } catch (error) {
                     console.error("Login Error:", error);
-                    showToast("ログインに失敗しました。GitHub Pages等の承認済みドメインか確認してください。");
+                    if (error && (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment')) {
+                        // スマホ等でポップアップがブロックされた場合はリダイレクト方式に自動切替
+                        await signInWithRedirect(auth, provider);
+                    } else if (error && error.code === 'auth/unauthorized-domain') {
+                        showToast("エラー: Firebaseコンソールの「承認済みドメイン」にこのサイトのURLを追加してください。");
+                    } else {
+                        showToast("ログインに失敗しました。設定を確認してください。");
+                    }
                 }
             });
         }
@@ -454,15 +730,19 @@
                 cloudStatus.classList.add("text-green-700", "font-bold");
                 await loadUserStats(user.uid);
                 subscribeWorldRanking();
+                subscribeListedRanking();
             } else {
                 loginBtn.classList.remove('hidden');
                 userProfile.classList.add('hidden');
                 cloudStatus.textContent = "※Googleログインで戦績をクラウド保存";
                 cloudStatus.classList.remove("text-green-700", "font-bold");
-                window.perfectG1Status = { g1_spring: false, g1_summer: false, g1_autumn: false, g1_winter: false, g1_dubai: false, g1_hongkong: false, g1_arc: false, g1_world: false };
+                window.classWinsStatus = { op: false, listed: false, '1win': false, '2win': false, '3win': false, g3: false, g2: false };
+                window.customHorseProfile = null;
+                window.perfectG1Status = { g1_spring: false, g1_summer: false, g1_autumn: false, g1_winter: false, g1_japancup: false, g1_dubai: false, g1_hongkong: false, g1_arc: false, g1_world: false };
                 updateStatsUI({ races: 0, wins: 0, g1Wins: 0 });
                 if (typeof initHomeScreen === 'function') initHomeScreen();
                 subscribeWorldRanking();
+                subscribeListedRanking();
             }
         });
 
@@ -474,18 +754,40 @@
                 const docSnap = await getDoc(userDocRef);
                 if (docSnap.exists()) {
                     const data = docSnap.data();
+                    if (data.classWins) {
+                        window.classWinsStatus = { ...window.classWinsStatus, ...data.classWins };
+                    }
+                    if (data.customHorse) {
+                        window.customHorseProfile = data.customHorse;
+                    }
                     if (data.perfectG1) {
                         window.perfectG1Status = { ...window.perfectG1Status, ...data.perfectG1 };
                     }
                     updateStatsUI(data);
                     if (typeof initHomeScreen === 'function') initHomeScreen();
                 } else {
-                    const initialStats = { races: 0, wins: 0, g1Wins: 0, perfectG1: window.perfectG1Status };
+                    const initialStats = {
+                        displayName: currentUser?.displayName || "騎手",
+                        races: 0,
+                        wins: 0,
+                        g1Wins: 0,
+                        classWins: window.classWinsStatus,
+                        customHorse: window.customHorseProfile,
+                        perfectG1: window.perfectG1Status,
+                        updatedAt: new Date().toISOString()
+                    };
                     await setDoc(userDocRef, initialStats);
                     updateStatsUI(initialStats);
+                    if (typeof initHomeScreen === 'function') initHomeScreen();
                 }
             } catch (e) {
-                console.error("Firestore Load Error:", e);
+                if (e && e.code === 'permission-denied') {
+                    cloudStatus.textContent = "🔒 Firestoreのセキュリティルール未設定のためクラウド保存がブロックされています";
+                    cloudStatus.classList.remove("text-green-700");
+                    cloudStatus.classList.add("text-red-600", "font-bold");
+                } else {
+                    console.error("Firestore Load Error:", e);
+                }
             }
         }
 
@@ -598,8 +900,473 @@
         // 初期起動時にランキング購読開始
         subscribeWorldRanking();
 
+        // リステッド競争（2分間耐久）正解数ランキングをリアルタイム購読
+        let unsubscribeListedRanking = null;
+        function subscribeListedRanking() {
+            const listEl = document.getElementById('listed-ranking-list');
+            if (!listEl) return;
+
+            if (unsubscribeListedRanking) {
+                unsubscribeListedRanking();
+                unsubscribeListedRanking = null;
+            }
+
+            const rankingColRef = collection(db, 'artifacts', appId, 'public', 'data', 'listed_2min_leaderboard');
+            unsubscribeListedRanking = onSnapshot(rankingColRef, (snapshot) => {
+                const records = [];
+                snapshot.forEach((docSnap) => {
+                    const d = docSnap.data();
+                    if (typeof d.bestScore === 'number') {
+                        records.push({ uid: docSnap.id, ...d });
+                    }
+                });
+
+                // 正解数が多い順にソート
+                records.sort((a, b) => b.bestScore - a.bestScore);
+                const top10 = records.slice(0, 10);
+
+                if (top10.length === 0) {
+                    listEl.innerHTML = `<div class="text-center text-gray-500 py-4 bg-amber-50/50 rounded-xl border border-dashed border-amber-200">まだ記録がありません。2分間連続正解記録に挑戦しよう！</div>`;
+                    return;
+                }
+
+                listEl.innerHTML = top10.map((rec, index) => {
+                    const rank = index + 1;
+                    let rankBadge = `<span class="w-7 h-7 rounded-full bg-gray-200 text-gray-700 font-keiba text-xs flex items-center justify-center shrink-0">${rank}位</span>`;
+                    let rowStyle = "bg-gray-50 border-gray-200";
+                    if (rank === 1) {
+                        rankBadge = `<span class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 text-green-950 font-keiba text-xs flex items-center justify-center shadow shrink-0">1位</span>`;
+                        rowStyle = "bg-amber-50 border-amber-300 font-bold";
+                    } else if (rank === 2) {
+                        rankBadge = `<span class="w-7 h-7 rounded-full bg-gradient-to-br from-gray-200 to-gray-400 text-gray-900 font-keiba text-xs flex items-center justify-center shadow shrink-0">2位</span>`;
+                        rowStyle = "bg-slate-50 border-slate-300";
+                    } else if (rank === 3) {
+                        rankBadge = `<span class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-600 to-orange-700 text-white font-keiba text-xs flex items-center justify-center shadow shrink-0">3位</span>`;
+                        rowStyle = "bg-orange-50/60 border-orange-200";
+                    }
+
+                    const isMe = (currentUser && rec.uid === currentUser.uid);
+                    const safeName = (rec.name || "名無しの騎手").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    const avatarUrl = rec.photoURL || "https://placehold.co/40x40/d97706/ffffff?text=L";
+
+                    return `
+                        <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${rowStyle} ${isMe ? 'ring-2 ring-amber-500' : ''}">
+                            <div class="flex items-center space-x-2.5 min-w-0">
+                                ${rankBadge}
+                                <img src="${avatarUrl}" onerror="this.src='https://placehold.co/40x40/d97706/ffffff?text=L'" alt="icon" class="w-6 h-6 rounded-full border border-amber-300 shrink-0">
+                                <span class="truncate text-gray-900">${safeName}</span>
+                                ${isMe ? '<span class="bg-amber-600 text-white text-[10px] px-1.5 py-0.5 rounded shrink-0">あなた</span>' : ''}
+                            </div>
+                            <div class="font-keiba text-amber-800 text-sm sm:text-base shrink-0 ml-2">
+                                🔥 ${rec.bestScore}問正解
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }, (error) => {
+                if (error && error.code === 'permission-denied') {
+                    listEl.innerHTML = `<div class="text-center text-gray-600 py-4 px-3 bg-amber-50/60 rounded-xl border border-dashed border-amber-300 text-xs">🔒 Firestoreのpublic/dataルールを設定すると表示されます</div>`;
+                } else {
+                    listEl.innerHTML = `<div class="text-center text-gray-400 py-3">ランキングを取得できませんでした</div>`;
+                }
+            });
+        }
+
+        // リステッド競争（2分間耐久）の正解数を保存（自己ベスト更新時のみ上書き）
+        window.saveListed2MinScore = async function(scoreCount) {
+            if (!currentUser) {
+                showToast("※Googleログインするとリステッドランキングに正解数が記録されます！");
+                return;
+            }
+            try {
+                const rankDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'listed_2min_leaderboard', currentUser.uid);
+                const snap = await getDoc(rankDocRef);
+                let prevBest = null;
+                if (snap.exists() && typeof snap.data().bestScore === 'number') {
+                    prevBest = snap.data().bestScore;
+                }
+
+                if (prevBest === null || scoreCount > prevBest) {
+                    await setDoc(rankDocRef, {
+                        name: currentUser.displayName || "騎手",
+                        photoURL: currentUser.photoURL || "",
+                        bestScore: scoreCount,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                    showToast(`🔥 リステッド競争 自己ベスト更新（${scoreCount}問正解）！ランキングに登録しました！`);
+                } else {
+                    showToast(`今回の記録：${scoreCount}問正解（自己ベスト：${prevBest}問正解）`);
+                }
+            } catch (e) {
+                console.error("Save Listed Score Error:", e);
+            }
+        };
+
+        subscribeListedRanking();
+
+        // オンライン通信対戦（1vs1 マッチレース）制御
+        let currentPvpRoomId = null;
+        let pvpRole = null;
+        let pvpUnsubscribe = null;
+        let pvpLocalAnsweredStep = -1;
+        let pvpStepStartTime = 0;
+
+        function getMyPvpPlayerInfo() {
+            const riderName = currentUser?.displayName || "ゲスト騎手";
+            const horse = window.customHorseProfile || {
+                coat: 'kurokage',
+                hasMenko: true,
+                menkoColor: 'red',
+                name: 'チャレンジャー号'
+            };
+            return {
+                uid: currentUser?.uid || ('guest_' + Math.random().toString(36).slice(2, 8)),
+                riderName,
+                horse,
+                score: 0,
+                totalTimeMs: 0,
+                answeredStep: -1
+            };
+        }
+
+        function generatePvpQuestions() {
+            const poolKeys = ['op', '1win', '2win', '3win', 'g3', 'g2'];
+            const allQ = [];
+            poolKeys.forEach(k => {
+                (QUIZ_DATABASE[k] || []).forEach(q => allQ.push(JSON.parse(JSON.stringify(q))));
+            });
+            for (let i = allQ.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allQ[i], allQ[j]] = [allQ[j], allQ[i]];
+            }
+            return allQ.slice(0, 5);
+        }
+
+        window.createPvpRoom = async function() {
+            try {
+                const roomId = String(Math.floor(1000 + Math.random() * 9000));
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvp_rooms', roomId);
+                const hostInfo = getMyPvpPlayerInfo();
+                const questions = generatePvpQuestions();
+
+                await setDoc(roomRef, {
+                    status: 'waiting',
+                    currentStep: 0,
+                    host: hostInfo,
+                    guest: null,
+                    questions,
+                    createdAt: new Date().toISOString()
+                });
+
+                currentPvpRoomId = roomId;
+                pvpRole = 'host';
+                pvpLocalAnsweredStep = -1;
+                openPvpScreen(roomId);
+                listenPvpRoom(roomId);
+                showToast(`対戦ルーム（合言葉：${roomId}）を作成しました！`);
+            } catch (e) {
+                console.error("Create PvP Error:", e);
+                showToast("ルーム作成に失敗しました（Firestoreのルールを確認してください）");
+            }
+        };
+
+        window.joinPvpRoom = async function() {
+            const inputEl = document.getElementById('pvp-join-code-input');
+            const roomId = inputEl ? inputEl.value.trim() : '';
+            if (roomId.length !== 4) {
+                showToast("4桁の合言葉を入力してください！");
+                return;
+            }
+            try {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvp_rooms', roomId);
+                const snap = await getDoc(roomRef);
+                if (!snap.exists()) {
+                    showToast("指定された合言葉のルームが見つかりません");
+                    return;
+                }
+                const room = snap.data();
+                if (room.status !== 'waiting' || room.guest) {
+                    showToast("このルームはすでに対戦中か満員です");
+                    return;
+                }
+
+                const guestInfo = getMyPvpPlayerInfo();
+                await setDoc(roomRef, { guest: guestInfo }, { merge: true });
+
+                currentPvpRoomId = roomId;
+                pvpRole = 'guest';
+                pvpLocalAnsweredStep = -1;
+                openPvpScreen(roomId);
+                listenPvpRoom(roomId);
+                showToast(`ルーム（${roomId}）に参戦しました！`);
+            } catch (e) {
+                console.error("Join PvP Error:", e);
+                showToast("ルームへの参加に失敗しました");
+            }
+        };
+
+        function openPvpScreen(roomId) {
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('race-screen').classList.add('hidden');
+            document.getElementById('final-result-screen').classList.add('hidden');
+            document.getElementById('pvp-screen').classList.remove('hidden');
+
+            document.getElementById('pvp-display-room-id').textContent = roomId;
+            document.getElementById('pvp-lobby-code').textContent = roomId;
+            document.getElementById('pvp-lobby-panel').classList.remove('hidden');
+            document.getElementById('pvp-battle-panel').classList.add('hidden');
+            document.getElementById('pvp-result-panel').classList.add('hidden');
+        }
+
+        function listenPvpRoom(roomId) {
+            if (pvpUnsubscribe) {
+                pvpUnsubscribe();
+                pvpUnsubscribe = null;
+            }
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvp_rooms', roomId);
+            pvpUnsubscribe = onSnapshot(roomRef, async (snap) => {
+                if (!snap.exists()) return;
+                const room = snap.data();
+
+                // ロビー表示更新
+                if (room.host) {
+                    document.getElementById('pvp-host-svg').innerHTML = buildHorseHeadSvg(room.host.horse, 38);
+                    document.getElementById('pvp-host-name').textContent = room.host.riderName;
+                    document.getElementById('pvp-host-horse').textContent = `愛馬：${room.host.horse.name}`;
+                }
+                if (room.guest) {
+                    const gSvg = document.getElementById('pvp-guest-svg');
+                    gSvg.className = "w-12 h-12 rounded-lg bg-green-900 flex items-center justify-center shrink-0";
+                    gSvg.innerHTML = buildHorseHeadSvg(room.guest.horse, 38);
+                    document.getElementById('pvp-guest-name').textContent = room.guest.riderName;
+                    document.getElementById('pvp-guest-name').className = "font-keiba text-sm sm:text-base text-gray-900 truncate mt-0.5";
+                    document.getElementById('pvp-guest-horse').textContent = `愛馬：${room.guest.horse.name}`;
+                }
+
+                if (room.status === 'waiting') {
+                    document.getElementById('pvp-lobby-panel').classList.remove('hidden');
+                    document.getElementById('pvp-battle-panel').classList.add('hidden');
+                    document.getElementById('pvp-result-panel').classList.add('hidden');
+
+                    if (pvpRole === 'host') {
+                        document.getElementById('pvp-host-controls').classList.remove('hidden');
+                        document.getElementById('pvp-guest-wait-msg').classList.add('hidden');
+                        const startBtn = document.getElementById('pvp-start-btn');
+                        if (room.guest) {
+                            startBtn.disabled = false;
+                            startBtn.textContent = "🐎 ゲートイン完了！レース開始！";
+                            document.getElementById('pvp-status-subtitle').textContent = "対戦相手が揃いました！開始できます！";
+                        } else {
+                            startBtn.disabled = true;
+                            startBtn.textContent = "🔔 対戦相手の参加待ち...";
+                        }
+                    } else {
+                        document.getElementById('pvp-host-controls').classList.add('hidden');
+                        document.getElementById('pvp-guest-wait-msg').classList.remove('hidden');
+                        document.getElementById('pvp-status-subtitle').textContent = "ホストの開始合図を待っています";
+                    }
+                } else if (room.status === 'playing') {
+                    document.getElementById('pvp-lobby-panel').classList.add('hidden');
+                    document.getElementById('pvp-battle-panel').classList.remove('hidden');
+                    document.getElementById('pvp-result-panel').classList.add('hidden');
+                    document.getElementById('pvp-status-subtitle').textContent = `白熱のマッチレース進行中！（第${room.currentStep + 1}問）`;
+
+                    // 並走レーンの更新
+                    const totalQ = room.questions.length;
+                    const hostPos = 4 + Math.round((room.host.score / totalQ) * 76);
+                    const guestPos = 4 + Math.round(((room.guest ? room.guest.score : 0) / totalQ) * 76);
+                    document.getElementById('pvp-runner-host').style.left = `${hostPos}%`;
+                    document.getElementById('pvp-runner-guest').style.left = `${guestPos}%`;
+                    document.getElementById('pvp-lane-host-icon').innerHTML = buildHorseHeadSvg(room.host.horse, 22);
+                    document.getElementById('pvp-lane-host-label').textContent = `${room.host.horse.name} (${room.host.score}勝)`;
+                    if (room.guest) {
+                        document.getElementById('pvp-lane-guest-icon').innerHTML = buildHorseHeadSvg(room.guest.horse, 22);
+                        document.getElementById('pvp-lane-guest-label').textContent = `${room.guest.horse.name} (${room.guest.score}勝)`;
+                    }
+
+                    // ホスト側の自動進行判定（両者が現在の問題を回答済みなら次の問題または終了へ）
+                    if (pvpRole === 'host' && room.guest && room.host.answeredStep === room.currentStep && room.guest.answeredStep === room.currentStep) {
+                        if (room.currentStep + 1 < totalQ) {
+                            await setDoc(roomRef, { currentStep: room.currentStep + 1 }, { merge: true });
+                        } else {
+                            await setDoc(roomRef, { status: 'finished' }, { merge: true });
+                        }
+                        return;
+                    }
+
+                    // 新しい問題ステップに切り替わった場合のみ描画
+                    if (pvpLocalAnsweredStep !== room.currentStep) {
+                        renderPvpQuestion(room);
+                    }
+                } else if (room.status === 'finished') {
+                    document.getElementById('pvp-lobby-panel').classList.add('hidden');
+                    document.getElementById('pvp-battle-panel').classList.add('hidden');
+                    document.getElementById('pvp-result-panel').classList.remove('hidden');
+                    document.getElementById('pvp-status-subtitle').textContent = "レース確定！";
+                    renderPvpFinalResult(room);
+                }
+            }, (err) => {
+                console.error("PvP Snapshot Error:", err);
+            });
+        }
+
+        window.startPvpMatch = async function() {
+            if (!currentPvpRoomId || pvpRole !== 'host') return;
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvp_rooms', currentPvpRoomId);
+            playSound('start');
+            await setDoc(roomRef, { status: 'playing', currentStep: 0 }, { merge: true });
+        };
+
+        function renderPvpQuestion(room) {
+            const step = room.currentStep;
+            const qData = room.questions[step];
+            pvpStepStartTime = Date.now();
+
+            document.getElementById('pvp-q-progress').textContent = `第${step + 1}問 / 全${room.questions.length}問`;
+            document.getElementById('pvp-q-category').textContent = qData.category;
+            document.getElementById('pvp-q-text').textContent = qData.q;
+            document.getElementById('pvp-wait-opponent-banner').classList.add('hidden');
+
+            const choicesBox = document.getElementById('pvp-choices-box');
+            const writtenBox = document.getElementById('pvp-written-box');
+            choicesBox.innerHTML = '';
+            choicesBox.classList.add('hidden');
+            writtenBox.classList.add('hidden');
+
+            if (qData.type === 'written') {
+                writtenBox.classList.remove('hidden');
+                const inp = document.getElementById('pvp-written-input');
+                const btn = document.getElementById('pvp-written-btn');
+                inp.value = '';
+                inp.disabled = false;
+                btn.disabled = false;
+                setTimeout(() => inp.focus(), 80);
+            } else {
+                choicesBox.classList.remove('hidden');
+                const opts = qData.type === 'ox' ? ["⭕ 〇（正しい）", "❌ ×（誤り）"] : qData.choices;
+                opts.forEach((label, idx) => {
+                    const btn = document.createElement('button');
+                    btn.onclick = () => submitPvpAnswer(step, idx === qData.answer);
+                    btn.className = "bg-white hover:bg-yellow-50 border-2 border-gray-300 hover:border-red-600 p-3.5 rounded-xl shadow-sm flex items-center space-x-3 text-left transition transform active:scale-95";
+                    btn.innerHTML = `
+                        <span class="waku-${idx + 1} w-9 h-9 rounded-lg font-keiba flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <span class="font-bold text-sm sm:text-base text-gray-900">${label}</span>
+                    `;
+                    choicesBox.appendChild(btn);
+                });
+            }
+        }
+
+        window.submitPvpWritten = function() {
+            const inp = document.getElementById('pvp-written-input');
+            const val = inp ? inp.value.trim() : '';
+            if (!val) {
+                showToast("答えを入力してください！");
+                return;
+            }
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvp_rooms', currentPvpRoomId);
+            getDoc(roomRef).then(snap => {
+                if (!snap.exists()) return;
+                const room = snap.data();
+                const qData = room.questions[room.currentStep];
+                const norm = val.replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).toLowerCase();
+                const isCorrect = qData.acceptedAnswers.some(a => a.toLowerCase() === norm);
+                submitPvpAnswer(room.currentStep, isCorrect);
+            });
+        };
+
+        async function submitPvpAnswer(step, isCorrect) {
+            if (pvpLocalAnsweredStep === step) return;
+            pvpLocalAnsweredStep = step;
+            const elapsedMs = Math.max(100, Date.now() - pvpStepStartTime);
+
+            document.getElementById('pvp-choices-box').classList.add('hidden');
+            document.getElementById('pvp-written-box').classList.add('hidden');
+            const banner = document.getElementById('pvp-wait-opponent-banner');
+            const fb = document.getElementById('pvp-my-step-feedback');
+            fb.textContent = isCorrect ? "🎉 正解！愛馬がグングン加速！" : "💦 不正解…相手の動きを待とう！";
+            banner.classList.remove('hidden');
+
+            if (isCorrect) playSound('win');
+            else playSound('lose');
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'pvp_rooms', currentPvpRoomId);
+            const snap = await getDoc(roomRef);
+            if (!snap.exists()) return;
+            const room = snap.data();
+            const myData = room[pvpRole];
+            const updatedPlayer = {
+                ...myData,
+                score: (myData.score || 0) + (isCorrect ? 1 : 0),
+                totalTimeMs: (myData.totalTimeMs || 0) + elapsedMs,
+                answeredStep: step
+            };
+            await setDoc(roomRef, { [pvpRole]: updatedPlayer }, { merge: true });
+        }
+
+        function renderPvpFinalResult(room) {
+            const me = room[pvpRole];
+            const opp = room[pvpRole === 'host' ? 'guest' : 'host'];
+            if (!me || !opp) return;
+
+            let iWon = false;
+            if (me.score > opp.score) iWon = true;
+            else if (me.score === opp.score && me.totalTimeMs <= opp.totalTimeMs) iWon = true;
+
+            const trophy = document.getElementById('pvp-result-trophy');
+            const headline = document.getElementById('pvp-result-headline');
+            const detail = document.getElementById('pvp-result-detail');
+
+            if (iWon) {
+                trophy.textContent = "👑🏆👑";
+                headline.textContent = "1着優勝！！マッチレース制覇！";
+                headline.className = "font-keiba text-2xl sm:text-3xl text-red-600";
+                triggerConfetti();
+            } else {
+                trophy.textContent = "🥈🐎💨";
+                headline.textContent = "2着惜敗…ハナ差で及ばず！";
+                headline.className = "font-keiba text-2xl sm:text-3xl text-blue-700";
+            }
+
+            const mySec = (me.totalTimeMs / 1000).toFixed(1);
+            const oppSec = (opp.totalTimeMs / 1000).toFixed(1);
+            detail.textContent = `あなた（${me.horse.name}）：${me.score}勝 [${mySec}秒]  VS  相手（${opp.horse.name}）：${opp.score}勝 [${oppSec}秒]`;
+        }
+
+        window.leavePvpRoom = function() {
+            if (pvpUnsubscribe) {
+                pvpUnsubscribe();
+                pvpUnsubscribe = null;
+            }
+            currentPvpRoomId = null;
+            pvpRole = null;
+            pvpLocalAnsweredStep = -1;
+            document.getElementById('pvp-screen').classList.add('hidden');
+            returnHome();
+        };
+
+        // 愛馬プロフィールをFirestoreへ保存する
+        window.saveCustomHorseToFirebase = async function(horseProfile) {
+            window.customHorseProfile = horseProfile;
+            if (!currentUser) return;
+            try {
+                const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'stats');
+                await setDoc(userDocRef, {
+                    customHorse: horseProfile,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } catch (e) {
+                if (e && e.code !== 'permission-denied') {
+                    console.error("Save Horse Error:", e);
+                }
+            }
+        };
+
         // Firestoreにレース結果を保存する
-        window.saveRaceResultToFirebase = async function(isFirstPlace, isG1Win, perfectG1Id) {
+        window.saveRaceResultToFirebase = async function(isFirstPlace, isG1Win, perfectG1Id, wonClassId) {
+            if (wonClassId && window.classWinsStatus.hasOwnProperty(wonClassId)) {
+                window.classWinsStatus[wonClassId] = true;
+            }
             if (perfectG1Id && window.perfectG1Status.hasOwnProperty(perfectG1Id)) {
                 window.perfectG1Status[perfectG1Id] = true;
             }
@@ -607,14 +1374,20 @@
             try {
                 const userDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'stats');
                 await setDoc(userDocRef, {
+                    displayName: currentUser.displayName || "騎手",
                     races: increment(1),
                     wins: increment(isFirstPlace ? 1 : 0),
                     g1Wins: increment(isG1Win ? 1 : 0),
-                    perfectG1: window.perfectG1Status
+                    classWins: window.classWinsStatus,
+                    customHorse: window.customHorseProfile,
+                    perfectG1: window.perfectG1Status,
+                    updatedAt: new Date().toISOString()
                 }, { merge: true });
                 await loadUserStats(currentUser.uid);
             } catch (e) {
-                console.error("Firestore Save Error:", e);
+                if (e && e.code !== 'permission-denied') {
+                    console.error("Firestore Save Error:", e);
+                }
             }
         };
 
@@ -640,6 +1413,15 @@
                 badgeColor: 'bg-gray-600 text-white',
                 borderColor: 'border-gray-400',
                 icon: '🌱'
+            },
+            {
+                id: 'listed',
+                grade: 'Listed (L)',
+                name: 'リステッド競争（2分間耐久）',
+                desc: '制限時間120秒！時間いっぱい連続で問題を解き続けてランキング上位を目指せ！',
+                badgeColor: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white',
+                borderColor: 'border-amber-500',
+                icon: '🔥'
             },
             {
                 id: '1win',
@@ -678,6 +1460,15 @@
                 icon: '🥉'
             },
             {
+                id: 'g3_ibis',
+                grade: 'G3・電撃',
+                name: 'アイビスサマーダッシュ',
+                desc: '直線1000m電撃戦！全1問・筆記のみ・制限時間わずか8秒の超短期決戦！',
+                badgeColor: 'bg-gradient-to-r from-yellow-400 to-lime-500 text-green-950',
+                borderColor: 'border-lime-500',
+                icon: '⚡'
+            },
+            {
                 id: 'g2',
                 grade: 'G2',
                 name: '農林水産賞',
@@ -690,7 +1481,7 @@
                 id: 'g1_spring',
                 grade: 'G1・春',
                 name: '天皇賞（春）',
-                desc: '春農業の超難問！最終直線はキタサンブラックとの一騎打ち！',
+                desc: '春農業の超難問（全問筆記）！最終直線はキタサンブラックとの一騎打ち！',
                 badgeColor: 'bg-gradient-to-r from-pink-500 to-rose-500 text-white',
                 borderColor: 'border-pink-500',
                 icon: '🌸'
@@ -699,7 +1490,7 @@
                 id: 'g1_summer',
                 grade: 'G1・夏',
                 name: '宝塚記念',
-                desc: '夏農業の超難問！最終直線はタイトルホルダーとの一騎打ち！',
+                desc: '夏農業の超難問（全問筆記）！最終直線はタイトルホルダーとの一騎打ち！',
                 badgeColor: 'bg-gradient-to-r from-sky-500 to-blue-600 text-white',
                 borderColor: 'border-sky-500',
                 icon: '🌻'
@@ -708,7 +1499,7 @@
                 id: 'g1_autumn',
                 grade: 'G1・秋',
                 name: '天皇賞（秋）',
-                desc: '秋農業の超難問！最終直線はイクイノックスとの一騎打ち！',
+                desc: '秋農業の超難問（全問筆記）！最終直線はイクイノックスとの一騎打ち！',
                 badgeColor: 'bg-gradient-to-r from-orange-500 to-amber-600 text-white',
                 borderColor: 'border-orange-500',
                 icon: '🍁'
@@ -717,17 +1508,26 @@
                 id: 'g1_winter',
                 grade: 'G1・冬',
                 name: '有馬記念',
-                desc: '冬農業の超難問！最終直線はゼンノロブロイとの一騎打ち！',
+                desc: '冬農業の超難問（全問筆記）！最終直線はゼンノロブロイとの一騎打ち！',
                 badgeColor: 'bg-gradient-to-r from-yellow-500 to-amber-500 text-green-950',
                 borderColor: 'border-yellow-500',
                 icon: '❄️'
             },
             {
+                id: 'g1_japancup',
+                grade: 'G1・国際',
+                name: 'ジャパンカップ',
+                desc: '日本×世界農業の超難問（全問筆記）！東京2400mの最終直線はアーモンドアイとの一騎打ち！',
+                badgeColor: 'bg-gradient-to-r from-red-600 via-white to-red-600 text-red-950 border border-red-400',
+                borderColor: 'border-red-500',
+                icon: '🇯🇵'
+            },
+            {
                 id: 'g1_dubai',
                 grade: '海外G1',
                 name: 'ドバイターフ',
-                desc: '農業の加工・運搬の超難問（全問筆記）！最終直線はジャスタウェイとの一騎打ち！',
-                badgeColor: 'bg-gradient-to-r from-emerald-800 via-teal-700 to-amber-500 text-yellow-200',
+                desc: '春・夏G1完全制覇で解放！農産物の加工・運搬の超難問（全問筆記）！最終決戦はジャスタウェイ！',
+                badgeColor: 'bg-gradient-to-r from-emerald-600 to-teal-700 text-yellow-200',
                 borderColor: 'border-emerald-600',
                 icon: '🇦🇪',
                 isSecretDubai: true
@@ -736,9 +1536,9 @@
                 id: 'g1_hongkong',
                 grade: '海外G1',
                 name: '香港ヴァーズ',
-                desc: '果樹農家でも難しい超難問（全問筆記）！最終直線はステイゴールドとの一騎打ち！',
-                badgeColor: 'bg-gradient-to-r from-red-800 via-rose-700 to-yellow-500 text-yellow-200',
-                borderColor: 'border-red-600',
+                desc: '秋・冬G1完全制覇で解放！果樹栽培の超難問（全問筆記）！最終決戦はステイゴールド！',
+                badgeColor: 'bg-gradient-to-r from-red-700 to-rose-800 text-yellow-200',
+                borderColor: 'border-red-700',
                 icon: '🇭🇰',
                 isSecretHongKong: true
             },
@@ -746,9 +1546,9 @@
                 id: 'g1_arc',
                 grade: '海外G1',
                 name: '農業凱旋門賞',
-                desc: '農大でも解けない全問筆記の超難関！最終直線はデインドリームとの決戦！',
-                badgeColor: 'bg-gradient-to-r from-blue-900 via-indigo-800 to-amber-500 text-yellow-300',
-                borderColor: 'border-amber-500',
+                desc: '春夏秋冬4大G1完全制覇で解放！農大院試レベルの全問筆記！最終決戦はデインドリーム！',
+                badgeColor: 'bg-gradient-to-r from-blue-800 via-indigo-800 to-red-700 text-yellow-300',
+                borderColor: 'border-indigo-700',
                 icon: '🇫🇷',
                 isSecretArc: true
             },
@@ -756,9 +1556,9 @@
                 id: 'g1_world',
                 grade: '世界G1',
                 name: '世界農業知識記念',
-                desc: '東大生も頭を抱える世界農業10問（ランダム出題）・300秒！1ミス18着・時間切れ2着の最終決戦！',
-                badgeColor: 'bg-gradient-to-r from-purple-900 via-red-800 to-yellow-500 text-yellow-200',
-                borderColor: 'border-purple-600',
+                desc: '海外3大G1完全制覇で解放！東大生も頭を抱える世界農業10問（300秒・1ミス即18着）！最終決戦はノウギョウノックス！',
+                badgeColor: 'bg-gradient-to-r from-purple-900 via-fuchsia-800 to-amber-500 text-yellow-200',
+                borderColor: 'border-purple-700',
                 icon: '🌍',
                 isSecretWorld: true
             }
@@ -786,6 +1586,56 @@
         function isWorldUnlocked() {
             const st = window.perfectG1Status || {};
             return !!(st.g1_arc && st.g1_dubai && st.g1_hongkong);
+        }
+
+        // 各クラスの段階的解放判定
+        function isClassUnlocked(clsId) {
+            const cw = window.classWinsStatus || {};
+            if (clsId === 'op') return true;
+            if (clsId === 'listed') return !!cw.op;
+            if (clsId === '1win') return !!cw.op;
+            if (clsId === '2win') return !!cw['1win'];
+            if (clsId === '3win') return !!cw['2win'];
+            if (clsId === 'g3' || clsId === 'g3_ibis' || clsId === 'g2') return !!cw['3win'];
+            if (['g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup'].includes(clsId)) {
+                return !!(cw.g3 && cw.g2);
+            }
+            if (clsId === 'g1_dubai') return isDubaiUnlocked();
+            if (clsId === 'g1_hongkong') return isHongKongUnlocked();
+            if (clsId === 'g1_arc') return isArcUnlocked();
+            if (clsId === 'g1_world') return isWorldUnlocked();
+            return true;
+        }
+
+        // 毛色・メンコのビジュアル生成ヘルパー
+        const COAT_META = {
+            kurokage: { label: '黒毛', fill: '#1c1917', stroke: '#57534e' },
+            ashige: { label: '芦毛', fill: '#cbd5e1', stroke: '#64748b' },
+            kurige: { label: '栗毛', fill: '#b45309', stroke: '#78350f' },
+            shiroge: { label: '白毛', fill: '#ffffff', stroke: '#9ca3af' }
+        };
+        const MENKO_META = {
+            red: { label: '赤', fill: '#dc2626' },
+            blue: { label: '青', fill: '#2563eb' },
+            yellow: { label: '黄', fill: '#facc15' },
+            green: { label: '緑', fill: '#16a34a' },
+            pink: { label: '桃', fill: '#ec4899' },
+            black: { label: '黒', fill: '#111827' }
+        };
+
+        function buildHorseHeadSvg(profile, sizePx = 36) {
+            const p = profile || { coat: 'kurokage', hasMenko: false, menkoColor: 'red' };
+            const coat = COAT_META[p.coat] || COAT_META.kurokage;
+            const menko = MENKO_META[p.menkoColor] || MENKO_META.red;
+            const menkoSvg = p.hasMenko
+                ? `<path d="M22 14 L44 16 L48 34 L26 36 Z" fill="${menko.fill}" stroke="#ffffff" stroke-width="1.5"/>
+                   <circle cx="38" cy="24" r="3.2" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+                   <polygon points="24,15 21,5 29,13" fill="${menko.fill}" stroke="#ffffff" stroke-width="1"/>`
+                : `<circle cx="38" cy="24" r="2.8" fill="#111827"/>`;
+            return `<svg width="${sizePx}" height="${sizePx}" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 48 L20 18 L24 6 L31 15 L44 17 L50 33 L42 40 L32 37 L30 50 Z" fill="${coat.fill}" stroke="${coat.stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+                ${menkoSvg}
+            </svg>`;
         }
 
         // 効果音再生関数（Tone.jsを使用）
@@ -948,6 +1798,17 @@
                     exp: "開花前と満開後の2回「ジベレリン処理」を行うことで、受粉しなくても果実が大きくなり種なしブドウになります。"
                 }
             ],
+            'g3_ibis': [
+                {
+                    type: 'written',
+                    rivalHorse: "カルストンライトオ",
+                    category: "新潟直線1000m電撃戦・制限時間8秒（筆記）",
+                    q: "【8秒以内に答えろ！】夏野菜の代表格「トマト」の原産地がある大陸は？（漢字3文字：〇〇大陸）",
+                    acceptedAnswers: ["南米大陸", "なんべいたいりく", "南アメリカ大陸", "みなみあめりかたいりく", "南米", "なんべい", "南アメリカ"],
+                    displayAnswer: "南米大陸（南アメリカ大陸）",
+                    exp: "電撃の直線1000m決着！！トマトは南米アンデス山脈（ペルー・エクアドル周辺）が原産です！"
+                }
+            ],
             'g2': [
                 {
                     type: 'choice',
@@ -975,24 +1836,25 @@
             ],
             'g1_spring': [
                 {
-                    type: 'choice',
-                    category: "春の稲作・育苗（G1超難問）",
-                    q: "春の水稲育苗において、苗が白く抜けて枯れてしまう生理障害「ムレ苗」の主な原因となるカビ（糸状菌）の属名はどれ？",
-                    choices: ["ピシウム属菌（Pythium）", "いもち病菌（Pyricularia）", "紋枯病菌（Rhizoctonia）", "ばか苗病菌（Fusarium）"],
-                    answer: 0,
-                    exp: "低温や過湿などのストレスで苗の根が弱ったところに「ピシウム属菌」などが感染することで、急激に萎れて白くなる「ムレ苗」が発生します。"
+                    type: 'written',
+                    category: "春の稲作・育苗（G1・春 筆記1）",
+                    q: "春の水稲育苗において、低温や過湿で苗の根が弱ったところにピシウム属菌などが感染し、苗が白く抜けて急激に枯れてしまう生理障害をカタカナ2文字＋漢字1文字で何という？（〇〇苗）",
+                    acceptedAnswers: ["ムレ苗", "むれ苗", "むれなえ", "ムレナエ", "蒸れ苗"],
+                    displayAnswer: "ムレ苗",
+                    exp: "低温や過湿などのストレスで苗の根が弱ったところにピシウム属菌などが感染することで、急激に萎れて白くなる「ムレ苗」が発生します。"
                 },
                 {
-                    type: 'ox',
-                    category: "春野菜の生理（〇×）",
-                    q: "春まきのキャベツやダイコンが、一定の低温にさらされた後に日が長くなることで花芽を作り、トウ立ち（抽苔）する現象を「バーナリゼーション（春化）」という。〇か×か？",
-                    answer: 0,
-                    exp: "正解は「〇」！春化（バーナリゼーション）により花茎が伸びてしまうと、葉が硬くなったり根にスが入ったりして商品価値が下がります。"
+                    type: 'written',
+                    category: "春野菜の生理（G1・春 筆記2）",
+                    q: "春まきのキャベツやダイコンが、一定の低温にさらされた後に日が長くなることで花芽を作り、花茎が伸びてしまう（抽苔する）現象を漢字2文字で何という？（〇〇現象）",
+                    acceptedAnswers: ["春化", "しゅんか", "春化現象", "しゅんかげんしょう", "バーナリゼーション"],
+                    displayAnswer: "春化（バーナリゼーション）",
+                    exp: "「春化（バーナリゼーション）」により花茎が伸びてトウ立ちすると、葉が硬くなったり根にスが入ったりして商品価値が下がります。"
                 },
                 {
                     type: 'written',
                     rivalHorse: "キタサンブラック",
-                    category: "天皇賞（春）最終決戦・筆記",
+                    category: "天皇賞（春）最終決戦・筆記3",
                     q: "【キタサンブラックに勝て！】春の田植え前に、水を入れた田んぼの土を砕いてかき混ぜ、水漏れを防いで表面を平らにする作業を漢字2文字で何という？",
                     acceptedAnswers: ["代掻き", "代かき", "しろかき", "シロカキ"],
                     displayAnswer: "代掻き（しろかき）",
@@ -1001,24 +1863,25 @@
             ],
             'g1_summer': [
                 {
-                    type: 'choice',
-                    category: "夏場の高温障害（G1超難問）",
-                    q: "夏の登熟期にフェーン現象や猛暑が続くと発生する、お米の胚乳にデンプンが十分に詰まらず白く濁る米粒の総称は？",
-                    choices: ["白未熟粒（背白米・乳白米など）", "胴割米", "青未熟粒", "カメムシ斑点米"],
-                    answer: 0,
+                    type: 'written',
+                    category: "夏場の高温障害（G1・夏 筆記1）",
+                    q: "夏の登熟期に猛暑が続くと発生する、お米の胚乳にデンプンが十分に詰まらず白く濁る米粒の総称を漢字4文字で何という？（背白米・乳白米などの総称）",
+                    acceptedAnswers: ["白未熟粒", "しろみじゅくりゅう", "シロミジュクリュウ"],
+                    displayAnswer: "白未熟粒（しろみじゅくりゅう）",
                     exp: "出穂後約20日間の平均気温が27℃を超えると、デンプン合成酵素の働きが鈍り「白未熟粒（乳白米・背白粒・基白粒）」が多発します。"
                 },
                 {
-                    type: 'ox',
-                    category: "夏野菜の生理障害（〇×）",
-                    q: "夏のトマト栽培で果実のお尻部分が黒く変色する「尻腐れ病」は、主に「窒素」の吸収不足によって引き起こされる。〇か×か？",
-                    answer: 1,
-                    exp: "正解は「×」！尻腐れ病は病原菌ではなく「カルシウム（石灰）欠乏」による生理障害です。夏の高温・乾燥で根からの水分とカルシウムの吸収が滞ることで発生します。"
+                    type: 'written',
+                    category: "夏野菜の生理障害（G1・夏 筆記2）",
+                    q: "夏のトマト栽培で果実のお尻部分が黒く変色する生理障害「尻腐れ病」は、主にどのミネラル（必須元素）の吸収不足によって引き起こされる？（カタカナ5文字）",
+                    acceptedAnswers: ["カルシウム", "かるしうむ", "Ca", "ca", "石灰", "せっかい"],
+                    displayAnswer: "カルシウム",
+                    exp: "尻腐れ病は病原菌ではなく「カルシウム（石灰）欠乏」による生理障害です。夏の高温・乾燥で根からの水分とカルシウムの吸収が滞ることで発生します。"
                 },
                 {
                     type: 'written',
                     rivalHorse: "タイトルホルダー",
-                    category: "宝塚記念 最終決戦・筆記",
+                    category: "宝塚記念 最終決戦・筆記3",
                     q: "【タイトルホルダーに勝て！】真夏のハウスを密閉し、太陽の熱と水の力で地温を50℃以上に上げて土壌病害虫や雑草の種子を死滅させる消毒法を「〇〇〇〇消毒法」という？（漢字4文字）",
                     acceptedAnswers: ["太陽熱消毒", "太陽熱消毒法", "太陽熱", "たいようねつ", "たいようねつしょうどく"],
                     displayAnswer: "太陽熱消毒（法）",
@@ -1027,24 +1890,25 @@
             ],
             'g1_autumn': [
                 {
-                    type: 'choice',
-                    category: "秋の収穫・品質評価（G1超難問）",
-                    q: "秋に収穫されたお米の食味を左右する成分のうち、粘り気に関係するデンプン「アミロペクチン」と対になる、パサつきに関係するデンプンは何？",
-                    choices: ["アミロース", "セルロース", "グリコーゲン", "イヌリン"],
-                    answer: 0,
+                    type: 'written',
+                    category: "秋の収穫・品質評価（G1・秋 筆記1）",
+                    q: "秋に収穫されたお米の食味を左右するデンプン成分のうち、粘り気に関係する「アミロペクチン」と対になる、パサつき（硬さ）に関係する直鎖状デンプンをカタカナ5文字で何という？",
+                    acceptedAnswers: ["アミロース", "あみろーす"],
+                    displayAnswer: "アミロース",
                     exp: "うるち米のデンプンは約80%がアミロペクチン、約20%が「アミロース」です。アミロース含有率が低いお米ほど粘りが強くモチモチした食感になります。"
                 },
                 {
-                    type: 'ox',
-                    category: "秋の果樹・紅葉（〇×）",
-                    q: "秋のリンゴの果皮が赤く色づくのに最も重要な色素は「アントシアニン」であり、昼夜の寒暖差が大きく太陽光が当たることで生成が促進される。〇か×か？",
-                    answer: 0,
-                    exp: "正解は「〇」！そのため秋にはリンゴの周りの葉を摘む「葉摘み」や、地面に反射シートを敷いて果実全体に光を当てる作業が行われます。"
+                    type: 'written',
+                    category: "秋の果樹・紅葉（G1・秋 筆記2）",
+                    q: "秋のリンゴの果皮が赤く色づくのに最も重要な水溶性色素で、昼夜の寒暖差と太陽光によって生成が促進されるポリフェノールの一種をカタカナ6文字で何という？",
+                    acceptedAnswers: ["アントシアニン", "あんとしあにん"],
+                    displayAnswer: "アントシアニン",
+                    exp: "「アントシアニン」の生成を促すため、秋にはリンゴの周りの葉を摘む「葉摘み」や地面に反射シートを敷いて果実全体に光を当てる作業が行われます。"
                 },
                 {
                     type: 'written',
                     rivalHorse: "イクイノックス",
-                    category: "天皇賞（秋）最終決戦・筆記",
+                    category: "天皇賞（秋）最終決戦・筆記3",
                     q: "【イクイノックスに勝て！】収穫したての籾（もみ）を急激に高温乾燥させたり、圃場で急激な乾湿変化が起きると、玄米の内部にヒビが入る現象を何という？（漢字3文字：〇〇米）",
                     acceptedAnswers: ["胴割米", "どうわれまい", "胴割れ米", "胴割れ", "どうわれ"],
                     displayAnswer: "胴割米（どうわれまい）",
@@ -1053,28 +1917,56 @@
             ],
             'g1_winter': [
                 {
-                    type: 'choice',
-                    category: "冬の野菜・糖度上昇（G1超難問）",
-                    q: "ホウレンソウやハクサイなどの冬野菜が、氷点下の寒さに耐えるために細胞内のデンプンを糖に分解して凍結を防ぐ現象を何という？",
-                    choices: ["低温糖化（寒締め）", "休眠打破", "光周性反応", "アポトーシス"],
-                    answer: 0,
+                    type: 'written',
+                    category: "冬の野菜・糖度上昇（G1・冬 筆記1）",
+                    q: "ホウレンソウやハクサイなどの冬野菜を冬の冷たい外気にさらし、凍結を防ぐために細胞内のデンプンを糖に分解させて甘みを引き出す栽培法を漢字1文字＋ひらがな2文字で何という？（〇じめ）",
+                    acceptedAnswers: ["寒締め", "かんじめ", "カンジメ", "低温糖化"],
+                    displayAnswer: "寒締め（かんじめ）",
                     exp: "細胞内の糖濃度を高めることで凝固点降下を起こし、細胞が凍って破壊されるのを防ぎます。この性質を利用した栽培法が「寒締め（かんじめ）」です。"
                 },
                 {
-                    type: 'ox',
-                    category: "冬場の果樹管理（〇×）",
-                    q: "落葉果樹（モモやブドウなど）は、冬に一定時間の「低温」にさらされないと春の休眠から目覚めず、発芽不良を起こす。〇か×か？",
-                    answer: 0,
-                    exp: "正解は「〇」！これを「休眠打破（きゅうみんだは）」に必要な低温要求量といい、近年の暖冬では休眠打破不足が果樹農家の大きな課題となっています。"
+                    type: 'written',
+                    category: "冬場の果樹管理（G1・冬 筆記2）",
+                    q: "モモやブドウなどの落葉果樹が、冬の一定時間の低温にさらされることで深い眠りから目覚め、春の正常な発芽・開花が可能になる現象を漢字4文字で何という？",
+                    acceptedAnswers: ["休眠打破", "きゅうみんだは", "キュウミンダハ"],
+                    displayAnswer: "休眠打破（きゅうみんだは）",
+                    exp: "これを「休眠打破」に必要な低温要求量といい、近年の暖冬では休眠打破不足による発芽不良が果樹農家の大きな課題となっています。"
                 },
                 {
                     type: 'written',
                     rivalHorse: "ゼンノロブロイ",
-                    category: "有馬記念 最終決戦・筆記",
+                    category: "有馬記念 最終決戦・筆記3",
                     q: "【ゼンノロブロイに勝て！】植物が花を咲かせる際に葉で作られ、師管を通って茎頂へ運ばれる「花成ホルモン（フロリゲン）」の正体であるタンパク質をアルファベット2文字＋タンパク質で何という？",
                     acceptedAnswers: ["FTタンパク質", "ftタンパク質", "FT", "ft", "ＦＴタンパク質", "フロリゲン"],
                     displayAnswer: "FTタンパク質",
                     exp: "秋古馬三冠馬ゼンノロブロイをゴール前でハナ差差し切った！フロリゲンの正体が「FTタンパク質」であることが2007年に解明されました。"
+                }
+            ],
+            'g1_japancup': [
+                {
+                    type: 'written',
+                    category: "日本のスマート農業（ジャパンカップ・筆記1）",
+                    q: "人工衛星（GNSS）からの電波に加え、地上の電子基準点からの補正情報（RTK法など）を受信することで、トラクターや田植え機の自動運転で誤差数センチメートル単位の超高精度な位置測位を実現するシステムを「〇〇〇測位」という？（カタカナ3文字）",
+                    acceptedAnswers: ["RTK", "rtk", "ＲＴＫ", "RTK測位", "rtk測位", "RTK-GNSS"],
+                    displayAnswer: "RTK（リアルタイムキネマティック）測位",
+                    exp: "「RTK（リアルタイムキネマティック）測位」により、熟練農家でなくても数cmの誤差で真っ直ぐに代掻き・田植え・畝立てを行うことが可能になりました。"
+                },
+                {
+                    type: 'written',
+                    category: "日本の食料自給率と農業経済（ジャパンカップ・筆記2）",
+                    q: "日本の食料自給率の算出方法のうち、私たちが1日に摂取する熱量（kcal）のうち国産でまかなえている割合を示す指標を「〇〇〇〇ベース食料自給率」という？（カタカナ4文字）",
+                    acceptedAnswers: ["カロリー", "かろりー", "供給熱量", "きょうきゅうねつりょう"],
+                    displayAnswer: "カロリー（供給熱量）ベース食料自給率",
+                    exp: "「カロリーベース食料自給率」は約38%前後で推移していますが、金額ベース（生産額ベース）で見ると約60%前後となり、国際比較でも指標の違いが重要視されます。"
+                },
+                {
+                    type: 'written',
+                    rivalHorse: "アーモンドアイ",
+                    category: "ジャパンカップ 最終決戦・筆記3",
+                    q: "【アーモンドアイに勝て！】府中・東京競馬場芝2400mのラストスパート！日本の農林水産物・食品のブランド価値を保護するため、夕張メロンや神戸ビーフなどの地域特有の名称を知的財産として国が登録・保護する制度を「〇〇〇〇保護制度（GI）」という？（漢字4文字）",
+                    acceptedAnswers: ["地理的表示", "ちりてきひょうじ", "チリテキヒョウジ", "地理的表示保護制度"],
+                    displayAnswer: "地理的表示（GI）保護制度",
+                    exp: "世界レコード2分20秒6の女傑アーモンドアイをゴール前でハナ差差し切った！！「地理的表示（GI）保護制度」は日本の伝統ある地域ブランド農産物を世界へ守る切り札です！"
                 }
             ],
             'g1_dubai': [
@@ -1278,12 +2170,44 @@
             if (!grid) return;
             grid.innerHTML = '';
 
+            // G1解放済み＆愛馬登録済みの場合は愛馬バナーを表示
+            const banner = document.getElementById('my-horse-banner');
+            if (banner) {
+                if (isClassUnlocked('g1_spring') && window.customHorseProfile) {
+                    const hp = window.customHorseProfile;
+                    const coatName = (COAT_META[hp.coat] || COAT_META.kurokage).label;
+                    const menkoText = hp.hasMenko ? `メンコあり（${(MENKO_META[hp.menkoColor] || MENKO_META.red).label}）` : 'メンコなし';
+                    document.getElementById('banner-horse-visual').innerHTML = buildHorseHeadSvg(hp, 38);
+                    document.getElementById('banner-horse-name').textContent = hp.name;
+                    document.getElementById('banner-horse-details').textContent = `毛色：${coatName} / ${menkoText}`;
+                    banner.classList.remove('hidden');
+                } else {
+                    banner.classList.add('hidden');
+                }
+            }
+
             const dubaiUnlocked = isDubaiUnlocked();
             const hkUnlocked = isHongKongUnlocked();
             const arcUnlocked = isArcUnlocked();
             const worldUnlocked = isWorldUnlocked();
             const st = window.perfectG1Status || {};
+            const cw = window.classWinsStatus || {};
             const clearedCount = [st.g1_spring, st.g1_summer, st.g1_autumn, st.g1_winter].filter(Boolean).length;
+
+            const lockHints = {
+                'listed': '解放条件：「OP（オープン特別）」で1着優勝する',
+                '1win': '解放条件：「OP（オープン特別）」で1着優勝する',
+                '2win': '解放条件：「1勝クラス特別」で1着優勝する',
+                '3win': '解放条件：「2勝クラス特別」で1着優勝する',
+                'g3': '解放条件：「3勝クラス特別」で1着優勝する',
+                'g3_ibis': '解放条件：「3勝クラス特別」で1着優勝する',
+                'g2': '解放条件：「3勝クラス特別」で1着優勝する',
+                'g1_spring': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`,
+                'g1_summer': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`,
+                'g1_autumn': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`,
+                'g1_winter': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`,
+                'g1_japancup': `解放条件：「G3 農業記念」と「G2 農林水産賞」の両方で1着優勝する（G3:${cw.g3 ? '済' : '未'} / G2:${cw.g2 ? '済' : '未'}）`
+            };
 
             RACE_CLASSES.forEach((cls, idx) => {
                 // ドバイターフは春・夏G1完全制覇前はロック表示
@@ -1344,38 +2268,73 @@
                 if (cls.isSecretWorld && !worldUnlocked) {
                     const overseasCleared = [st.g1_arc, st.g1_dubai, st.g1_hongkong].filter(Boolean).length;
                     const lockedWorldCard = document.createElement('div');
-                    lockedWorldCard.className = "bg-gray-100 p-4 rounded-xl border-2 border-dashed border-purple-400 text-left flex flex-col justify-between opacity-85";
+                    lockedWorldCard.className = "col-span-full max-w-xl mx-auto w-full bg-gray-100 p-4 sm:p-5 rounded-2xl border-2 border-dashed border-purple-500 text-center flex flex-col justify-between opacity-90 shadow-sm";
                     lockedWorldCard.innerHTML = `
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="bg-purple-800 text-white font-keiba text-xs px-2.5 py-1 rounded">🔒 最終G1</span>
+                        <div class="flex justify-center items-center space-x-2 mb-2">
+                            <span class="bg-purple-800 text-white font-keiba text-xs px-3 py-1 rounded">🔒 最終G1</span>
                             <span class="text-2xl">🌍</span>
                         </div>
                         <div>
-                            <div class="font-bold text-gray-700 text-sm sm:text-base">？？？ （G1 世界農業知識記念）</div>
-                            <div class="text-xs text-gray-500 mt-1">解放条件：農業凱旋門賞・ドバイターフ・香港ヴァーズをすべて完全制覇（現在 ${overseasCleared} / 3 冠）</div>
+                            <div class="font-bold text-gray-800 text-base sm:text-lg">？？？ （G1 世界農業知識記念）</div>
+                            <div class="text-xs text-gray-600 mt-1">解放条件：農業凱旋門賞・ドバイターフ・香港ヴァーズをすべて完全制覇（現在 ${overseasCleared} / 3 冠）</div>
                         </div>
                     `;
                     grid.appendChild(lockedWorldCard);
                     return;
                 }
 
+                // 通常クラス＆春夏秋冬G1の解放判定
+                if (!isClassUnlocked(cls.id)) {
+                    const lockedStdCard = document.createElement('div');
+                    lockedStdCard.className = "bg-gray-100 p-4 rounded-xl border-2 border-dashed border-gray-400 text-left flex flex-col justify-between opacity-85";
+                    lockedStdCard.innerHTML = `
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="bg-gray-600 text-white font-keiba text-xs px-2.5 py-1 rounded">🔒 未解放（${cls.grade}）</span>
+                            <span class="text-2xl grayscale">${cls.icon}</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-700 text-sm sm:text-base">${cls.name}</div>
+                            <div class="text-xs text-gray-500 mt-1">${lockHints[cls.id] || '前のクラスに勝利すると解放'}</div>
+                        </div>
+                    `;
+                    grid.appendChild(lockedStdCard);
+                    return;
+                }
+
                 const isG1Perfect = cls.id.startsWith('g1_') && st[cls.id];
+                const isStdWon = cw[cls.id];
                 const card = document.createElement('button');
                 card.onclick = () => startSingleRace(idx);
-                card.className = `bg-white hover:bg-green-50 p-4 rounded-xl shadow border-2 ${cls.borderColor} text-left transition transform hover:-translate-y-1 active:scale-95 flex flex-col justify-between relative overflow-hidden`;
-                card.innerHTML = `
-                    <div class="flex justify-between items-start mb-2">
-                        <div class="flex items-center space-x-1.5">
-                            <span class="${cls.badgeColor} font-keiba text-xs px-2.5 py-1 rounded shadow-sm">${cls.grade}</span>
-                            ${isG1Perfect ? '<span class="bg-yellow-300 text-green-950 font-bold text-[10px] px-2 py-0.5 rounded-full border border-yellow-500">👑完全制覇</span>' : ''}
+                if (cls.isSecretWorld) {
+                    card.className = `col-span-full max-w-xl mx-auto w-full bg-gradient-to-br from-purple-50 via-white to-amber-50 hover:from-purple-100 hover:to-amber-100 p-5 rounded-2xl shadow-lg border-4 ${cls.borderColor} text-center transition transform hover:-translate-y-1 active:scale-95 flex flex-col justify-between relative overflow-hidden`;
+                    card.innerHTML = `
+                        <div class="flex justify-center items-center space-x-2 mb-2">
+                            <span class="${cls.badgeColor} font-keiba text-xs sm:text-sm px-3 py-1 rounded shadow-sm">${cls.grade}</span>
+                            ${isG1Perfect ? '<span class="bg-yellow-300 text-green-950 font-bold text-xs px-2.5 py-0.5 rounded-full border border-yellow-500">👑完全制覇</span>' : ''}
+                            <span class="text-2xl">${cls.icon}</span>
                         </div>
-                        <span class="text-2xl">${cls.icon}</span>
-                    </div>
-                    <div>
-                        <div class="font-bold text-gray-900 text-sm sm:text-base">${cls.name}</div>
-                        <div class="text-xs text-gray-500 mt-0.5">${cls.desc}</div>
-                    </div>
-                `;
+                        <div>
+                            <div class="font-keiba text-gray-950 text-base sm:text-xl">${cls.name}</div>
+                            <div class="text-xs sm:text-sm text-gray-600 mt-1">${cls.desc}</div>
+                        </div>
+                    `;
+                } else {
+                    card.className = `bg-white hover:bg-green-50 p-4 rounded-xl shadow border-2 ${cls.borderColor} text-left transition transform hover:-translate-y-1 active:scale-95 flex flex-col justify-between relative overflow-hidden`;
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex items-center space-x-1.5">
+                                <span class="${cls.badgeColor} font-keiba text-xs px-2.5 py-1 rounded shadow-sm">${cls.grade}</span>
+                                ${isG1Perfect ? '<span class="bg-yellow-300 text-green-950 font-bold text-[10px] px-2 py-0.5 rounded-full border border-yellow-500">👑完全制覇</span>' : ''}
+                                ${isStdWon ? '<span class="bg-green-100 text-green-800 font-bold text-[10px] px-2 py-0.5 rounded-full border border-green-400">✔優勝済</span>' : ''}
+                            </div>
+                            <span class="text-2xl">${cls.icon}</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900 text-sm sm:text-base">${cls.name}</div>
+                            <div class="text-xs text-gray-500 mt-0.5">${cls.desc}</div>
+                        </div>
+                    `;
+                }
                 grid.appendChild(card);
             });
 
@@ -1391,8 +2350,137 @@
             }
         }
 
-        // 単発レース開始
+        // 愛馬メイキング用の一時選択状態＆モーダル制御
+        let draftHorse = { coat: 'kurokage', hasMenko: true, menkoColor: 'red', name: 'アグリインパクト' };
+        let pendingG1ClassIdx = null;
+        let pendingG1Mode = 'single';
+
+        function openHorseCreatorModal(targetClassIdx, mode = 'single') {
+            pendingG1ClassIdx = targetClassIdx;
+            pendingG1Mode = mode;
+            if (window.customHorseProfile) {
+                draftHorse = { ...window.customHorseProfile };
+            } else {
+                draftHorse = { coat: 'kurokage', hasMenko: true, menkoColor: 'red', name: '' };
+            }
+            const nameInput = document.getElementById('custom-horse-name-input');
+            if (nameInput) nameInput.value = draftHorse.name || '';
+            syncHorseCreatorUI();
+            document.getElementById('horse-creator-modal').classList.remove('hidden');
+        }
+
+        function closeHorseCreatorModal() {
+            document.getElementById('horse-creator-modal').classList.add('hidden');
+            pendingG1ClassIdx = null;
+        }
+
+        function selectCoat(coatKey) {
+            draftHorse.coat = coatKey;
+            syncHorseCreatorUI();
+        }
+
+        function selectMenkoHas(hasMenko) {
+            draftHorse.hasMenko = hasMenko;
+            syncHorseCreatorUI();
+        }
+
+        function selectMenkoColor(colorKey) {
+            draftHorse.menkoColor = colorKey;
+            syncHorseCreatorUI();
+        }
+
+        function updateHorsePreview() {
+            const nameInput = document.getElementById('custom-horse-name-input');
+            const val = (nameInput ? nameInput.value.trim() : '') || 'アグリキング';
+            document.getElementById('preview-horse-name').textContent = val;
+            const coatLabel = (COAT_META[draftHorse.coat] || COAT_META.kurokage).label;
+            const menkoLabel = draftHorse.hasMenko
+                ? `メンコあり（${(MENKO_META[draftHorse.menkoColor] || MENKO_META.red).label}）`
+                : 'メンコなし';
+            document.getElementById('preview-horse-spec').textContent = `毛色：${coatLabel} / ${menkoLabel}`;
+            document.getElementById('preview-horse-svg').innerHTML = buildHorseHeadSvg(draftHorse, 52);
+        }
+
+        function syncHorseCreatorUI() {
+            document.querySelectorAll('.coat-btn').forEach(btn => {
+                if (btn.dataset.coat === draftHorse.coat) {
+                    btn.classList.add('border-green-600', 'bg-green-50');
+                    btn.classList.remove('border-gray-200');
+                } else {
+                    btn.classList.remove('border-green-600', 'bg-green-50');
+                    btn.classList.add('border-gray-200');
+                }
+            });
+
+            const yesBtn = document.getElementById('menko-yes-btn');
+            const noBtn = document.getElementById('menko-no-btn');
+            const colorSec = document.getElementById('menko-color-section');
+            if (draftHorse.hasMenko) {
+                yesBtn.className = "border-2 border-green-600 bg-green-50 py-2 px-3 rounded-xl font-bold text-xs text-gray-900";
+                noBtn.className = "border-2 border-gray-200 py-2 px-3 rounded-xl font-bold text-xs text-gray-700";
+                colorSec.classList.remove('hidden');
+            } else {
+                noBtn.className = "border-2 border-green-600 bg-green-50 py-2 px-3 rounded-xl font-bold text-xs text-gray-900";
+                yesBtn.className = "border-2 border-gray-200 py-2 px-3 rounded-xl font-bold text-xs text-gray-700";
+                colorSec.classList.add('hidden');
+            }
+
+            document.querySelectorAll('.mcolor-btn').forEach(btn => {
+                if (btn.dataset.mcolor === draftHorse.menkoColor) {
+                    btn.classList.add('border-green-600', 'bg-green-50');
+                    btn.classList.remove('border-gray-200');
+                } else {
+                    btn.classList.remove('border-green-600', 'bg-green-50');
+                    btn.classList.add('border-gray-200');
+                }
+            });
+
+            updateHorsePreview();
+        }
+
+        function confirmHorseRegistration() {
+            const nameInput = document.getElementById('custom-horse-name-input');
+            const rawName = nameInput ? nameInput.value.trim() : '';
+            if (!rawName) {
+                showToast("競走馬の名前を入力してください！");
+                if (nameInput) nameInput.focus();
+                return;
+            }
+            const registeredProfile = {
+                coat: draftHorse.coat,
+                hasMenko: draftHorse.hasMenko,
+                menkoColor: draftHorse.menkoColor,
+                name: rawName
+            };
+            if (window.saveCustomHorseToFirebase) {
+                window.saveCustomHorseToFirebase(registeredProfile);
+            } else {
+                window.customHorseProfile = registeredProfile;
+            }
+            const targetIdx = pendingG1ClassIdx;
+            const targetMode = pendingG1Mode;
+            closeHorseCreatorModal();
+            initHomeScreen();
+            showToast(`🐎 愛馬「${rawName}」を登録しました！`);
+
+            if (targetIdx !== null) {
+                currentMode = targetMode;
+                currentClassIndex = targetIdx;
+                setupRace();
+            }
+        }
+
+        // 単発レース開始（G1挑戦時に愛馬未登録ならメイキング画面を先に開く）
         function startSingleRace(classIdx) {
+            const cls = RACE_CLASSES[classIdx];
+            if (!isClassUnlocked(cls.id)) {
+                showToast("まだ解放されていないクラスです！");
+                return;
+            }
+            if (cls.id.startsWith('g1_') && !window.customHorseProfile) {
+                openHorseCreatorModal(classIdx, 'single');
+                return;
+            }
             currentMode = 'single';
             currentClassIndex = classIdx;
             setupRace();
@@ -1410,16 +2498,29 @@
             clearAllTimers();
             stopRaceCountdown();
             const cls = RACE_CLASSES[currentClassIndex];
-            const rawQuestions = [...QUIZ_DATABASE[cls.id]];
+            let rawQuestions = [];
 
-            // 世界農業知識記念は問題をランダムにシャッフル（最終第10問のラスボス戦は最後に固定）
-            if (cls.id === 'g1_world') {
-                const finalBossQ = rawQuestions.pop();
+            if (cls.id === 'listed') {
+                // リステッド競争は全クラスから問題をランダムに集めてエンドレス出題プールを生成
+                const poolKeys = ['op', '1win', '2win', '3win', 'g3', 'g2', 'g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup', 'g1_dubai', 'g1_hongkong'];
+                poolKeys.forEach(k => {
+                    (QUIZ_DATABASE[k] || []).forEach(q => rawQuestions.push(JSON.parse(JSON.stringify(q))));
+                });
                 for (let i = rawQuestions.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     [rawQuestions[i], rawQuestions[j]] = [rawQuestions[j], rawQuestions[i]];
                 }
-                rawQuestions.push(finalBossQ);
+            } else {
+                rawQuestions = [...QUIZ_DATABASE[cls.id]];
+                // 世界農業知識記念は問題をランダムにシャッフル（最終第10問のラスボス戦は最後に固定）
+                if (cls.id === 'g1_world') {
+                    const finalBossQ = rawQuestions.pop();
+                    for (let i = rawQuestions.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [rawQuestions[i], rawQuestions[j]] = [rawQuestions[j], rawQuestions[i]];
+                    }
+                    rawQuestions.push(finalBossQ);
+                }
             }
 
             currentQuestions = rawQuestions;
@@ -1440,11 +2541,12 @@
             badge.className = `px-2.5 py-1 rounded font-keiba text-xs sm:text-sm shadow ${cls.badgeColor}`;
             document.getElementById('race-title').textContent = cls.name;
 
-            // 世界農業知識記念（300秒制限タイマー）の制御
+            // タイマー制御（世界農業知識記念：300秒 / リステッド競争：120秒 / アイビスSD：8秒）
             const timerBox = document.getElementById('race-timer-box');
             const timerText = document.getElementById('race-timer-text');
-            if (cls.id === 'g1_world') {
-                remainingSeconds = 300;
+            if (cls.id === 'g1_world' || cls.id === 'g3_ibis' || cls.id === 'listed') {
+                const limitSec = cls.id === 'g3_ibis' ? 8 : (cls.id === 'listed' ? 120 : 300);
+                remainingSeconds = limitSec;
                 timerText.textContent = remainingSeconds;
                 timerBox.classList.remove('hidden');
                 raceCountdownInterval = setInterval(() => {
@@ -1454,7 +2556,11 @@
                         stopRaceCountdown();
                         clearAllTimers();
                         isTimeOutLose = true;
-                        showToast("⏱ 300秒経過！タイムオーバーにより惜しくも2着…！");
+                        if (cls.id === 'listed') {
+                            showToast(`⏱ 2分間（120秒）終了！合計 ${correctCount}問正解！`);
+                        } else {
+                            showToast(`⏱ ${limitSec}秒経過！タイムオーバーにより惜しくも敗退…！`);
+                        }
                         showFinalResult();
                     }
                 }, 1000);
@@ -1476,13 +2582,20 @@
             const cls = RACE_CLASSES[currentClassIndex];
             const qData = currentQuestions[stepIndex];
             let cornerLabel = "";
-            if (cls.id === 'g1_world') {
+            if (cls.id === 'listed') {
+                cornerLabel = `2分間エンドレス耐久戦（連続第 ${stepIndex + 1} 問目）`;
+                document.getElementById('race-subtitle').textContent = `${cornerLabel} - 現在 ${correctCount} 問正解！`;
+            } else if (cls.id === 'g3_ibis') {
+                cornerLabel = "新潟芝1000m・直線一気の電撃戦（制限時間8秒）";
+                document.getElementById('race-subtitle').textContent = `${cornerLabel} - ${stepIndex + 1} / ${currentQuestions.length} 問目`;
+            } else if (cls.id === 'g1_world') {
                 cornerLabel = stepIndex < 3 ? "序盤の先行争い" : (stepIndex < 7 ? "向正面〜第3コーナー" : (stepIndex < 9 ? "第4コーナー大外進出" : "最後の直線・運命の第10問"));
+                document.getElementById('race-subtitle').textContent = `${cornerLabel} - ${stepIndex + 1} / ${currentQuestions.length} 問目`;
             } else {
                 const cornerNames = ["第1コーナー（序盤戦）", "第3コーナー（中盤の攻防）", "最後の直線（運命のゴール前）"];
                 cornerLabel = cornerNames[stepIndex] || "直線攻防";
+                document.getElementById('race-subtitle').textContent = `${cornerLabel} - ${stepIndex + 1} / ${currentQuestions.length} 問目`;
             }
-            document.getElementById('race-subtitle').textContent = `${cornerLabel} - ${stepIndex + 1} / ${currentQuestions.length} 問目`;
             document.getElementById('race-score-display').textContent = `${correctCount}勝 ${stepIndex - correctCount}敗`;
             document.getElementById('question-category').textContent = qData.category;
             document.getElementById('question-text').textContent = qData.q;
@@ -1539,6 +2652,21 @@
                 });
 
             } else if (qData.type === 'written') {
+                const myHorse = (cls.id.startsWith('g1_') && window.customHorseProfile) ? window.customHorseProfile : null;
+                const writtenBoxTitle = writtenBox.querySelector('.text-green-800');
+                const writtenWakuBadge = writtenBox.querySelector('.waku-1');
+                if (myHorse && writtenBoxTitle && writtenWakuBadge) {
+                    const coatName = (COAT_META[myHorse.coat] || COAT_META.kurokage).label;
+                    const menkoName = myHorse.hasMenko ? `${(MENKO_META[myHorse.menkoColor] || MENKO_META.red).label}メンコ` : '素顔';
+                    writtenWakuBadge.innerHTML = buildHorseHeadSvg(myHorse, 26);
+                    writtenWakuBadge.className = "w-9 h-9 rounded-lg bg-green-900 flex items-center justify-center shadow border border-yellow-400 shrink-0";
+                    writtenBoxTitle.textContent = `愛馬「${myHorse.name}」（${coatName}・${menkoName}）に答えを託して出走！`;
+                } else if (writtenBoxTitle && writtenWakuBadge) {
+                    writtenWakuBadge.textContent = "1番枠";
+                    writtenWakuBadge.className = "waku-1 font-keiba text-xs px-2 py-1 rounded shadow";
+                    writtenBoxTitle.textContent = "あなたの愛馬に答えを託して出走！";
+                }
+
                 typeBadge.textContent = qData.rivalHorse ? `🔥 ライバル対決：${qData.rivalHorse}に勝て！` : "✍️ 筆記・単騎駆けレース";
                 typeBadge.className = qData.rivalHorse
                     ? "text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-600 text-white shadow animate-pulse"
@@ -1609,9 +2737,19 @@
                 return;
             }
 
+            const cls = RACE_CLASSES[currentClassIndex];
+            if (cls.id === 'g3_ibis') {
+                stopRaceCountdown();
+            }
+
             const qData = currentQuestions[stepIndex];
             const normalizedInput = rawVal.replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).toLowerCase();
             const isCorrect = qData.acceptedAnswers.some(ans => ans.toLowerCase() === normalizedInput);
+
+            if (cls.id === 'listed') {
+                handleListedInstantStep(isCorrect, qData);
+                return;
+            }
 
             inputEl.disabled = true;
             const submitBtn = document.getElementById('written-submit-btn');
@@ -1625,9 +2763,15 @@
         // 4択・〇×で馬を選んだときの処理
         function selectHorse(selectedIdx) {
             if (isAnswered) return;
+            const cls = RACE_CLASSES[currentClassIndex];
             const qData = currentQuestions[stepIndex];
             const correctIdx = (qData.type === 'choice' && qData.shuffledAnswer !== undefined) ? qData.shuffledAnswer : qData.answer;
             const isCorrect = (selectedIdx === correctIdx);
+
+            if (cls.id === 'listed') {
+                handleListedInstantStep(isCorrect, qData);
+                return;
+            }
 
             const btnCount = qData.type === 'ox' ? 2 : 4;
             for (let i = 0; i < btnCount; i++) {
@@ -1639,6 +2783,45 @@
             }
 
             runThrillingRaceSequence(selectedIdx, correctIdx, isCorrect);
+        }
+
+        // リステッド競争（2分間耐久）専用のテンポ高速進行処理
+        function handleListedInstantStep(isCorrect, qData) {
+            if (isCorrect) {
+                correctCount++;
+                playSound('win');
+                showToast(`⭕ 正解！（現在 ${correctCount} 問正解）`);
+            } else {
+                playSound('lose');
+                const ansLabel = qData.type === 'written'
+                    ? qData.displayAnswer
+                    : (qData.type === 'ox' ? (qData.answer === 0 ? '〇' : '×') : qData.choices[qData.shuffledAnswer ?? qData.answer]);
+                showToast(`❌ 不正解…（正解：${ansLabel}）`);
+            }
+
+            // 馬の位置を正解数に応じて前進させる
+            const progressPct = Math.min(82, 4 + correctCount * 3);
+            const r0 = document.getElementById('runner-0');
+            if (r0) {
+                r0.style.transition = 'left 0.25s ease-out';
+                r0.style.left = `${progressPct}%`;
+            }
+
+            stepIndex++;
+            // 問題プールを一周したら再補充して2分間ずっと解けるようにする
+            if (stepIndex >= currentQuestions.length) {
+                const poolKeys = ['op', '1win', '2win', '3win', 'g3', 'g2', 'g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup', 'g1_dubai', 'g1_hongkong'];
+                const extra = [];
+                poolKeys.forEach(k => {
+                    (QUIZ_DATABASE[k] || []).forEach(q => extra.push(JSON.parse(JSON.stringify(q))));
+                });
+                for (let i = extra.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [extra[i], extra[j]] = [extra[j], extra[i]];
+                }
+                currentQuestions = currentQuestions.concat(extra);
+            }
+            renderQuestion();
         }
 
         // ハラハラドキドキのデッドヒート演出＆結果発表（約3.6秒）
@@ -1823,25 +3006,55 @@
 
             const cls = RACE_CLASSES[currentClassIndex];
             const isWorldRace = (cls.id === 'g1_world');
+            const isIbisRace = (cls.id === 'g3_ibis');
+            const isListedRace = (cls.id === 'listed');
             const isPerfectWin = (!isTimeOutLose && !isInstant18thLose && correctCount === currentQuestions.length);
 
-            // 世界農業知識記念は300秒以内に全10問正解のみ1着優勝
-            const isRaceWin = isWorldRace ? isPerfectWin : (correctCount >= 2);
-            const isG1Win = (isRaceWin && cls.id.startsWith('g1'));
-            const isSeasonalG1 = ['g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter'].includes(cls.id);
-            const isOverseasG1 = ['g1_arc', 'g1_dubai', 'g1_hongkong'].includes(cls.id);
+            // リステッド競争（2分間耐久）専用リザルト処理
+            if (isListedRace) {
+                const isListedWin = correctCount >= 1;
+                if (window.saveRaceResultToFirebase) {
+                    window.saveRaceResultToFirebase(isListedWin, false, null, isListedWin ? 'listed' : null);
+                }
+                if (window.saveListed2MinScore && correctCount > 0) {
+                    window.saveListed2MinScore(correctCount);
+                }
+                initHomeScreen();
+                const stepUpBtn = document.getElementById('step-up-btn');
+                stepUpBtn.classList.add('hidden');
 
+                document.getElementById('final-trophy').textContent = correctCount >= 15 ? '👑🔥🏆' : (correctCount >= 5 ? '🔥🐎🔥' : '⏱🐎');
+                document.getElementById('final-headline').textContent = `2分間タイムアップ！記録：${correctCount}問正解！`;
+                document.getElementById('final-headline').className = "font-keiba text-2xl sm:text-4xl text-amber-600 mb-2";
+                document.getElementById('final-rank-display').textContent = `${correctCount} 問連続突破！`;
+                document.getElementById('final-rank-display').className = "font-keiba text-3xl text-yellow-400";
+                document.getElementById('final-subtext').textContent = `120秒間のスプリント耐久戦で ${correctCount} 問正解しました！パドック一番下の「リステッド（2分間）正解数ランキング」で全国の騎手と競い合おう！`;
+                if (correctCount >= 5) {
+                    triggerConfetti();
+                    playSound('win');
+                }
+                return;
+            }
+
+            // 世界農業知識記念は300秒以内に全10問正解のみ1着優勝、アイビスSDは8秒以内に1問正解のみ1着優勝
+            const isRaceWin = (isWorldRace || isIbisRace) ? isPerfectWin : (correctCount >= 2);
+            const isG1Win = (isRaceWin && cls.id.startsWith('g1'));
+            const isSeasonalG1 = ['g1_spring', 'g1_summer', 'g1_autumn', 'g1_winter', 'g1_japancup'].includes(cls.id);
+            const isOverseasG1 = ['g1_arc', 'g1_dubai', 'g1_hongkong'].includes(cls.id);
+            const isStandardClass = ['op', '1win', '2win', '3win', 'g3', 'g3_ibis', 'g2'].includes(cls.id);
             const wasDubaiUnlockedBefore = isDubaiUnlocked();
             const wasHkUnlockedBefore = isHongKongUnlocked();
             const wasArcUnlockedBefore = isArcUnlocked();
             const wasWorldUnlockedBefore = isWorldUnlocked();
+            const wasG1UnlockedBefore = isClassUnlocked('g1_spring');
             let perfectG1IdToSave = null;
             if ((isSeasonalG1 || isOverseasG1 || isWorldRace) && isPerfectWin) {
                 perfectG1IdToSave = cls.id;
             }
+            const wonClassIdToSave = (isStandardClass && isRaceWin) ? cls.id : null;
 
             if (window.saveRaceResultToFirebase) {
-                window.saveRaceResultToFirebase(isRaceWin, isG1Win, perfectG1IdToSave);
+                window.saveRaceResultToFirebase(isRaceWin, isG1Win, perfectG1IdToSave, wonClassIdToSave);
             }
 
             // ホーム画面の解放表示を最新化
@@ -1850,15 +3063,13 @@
             const isHkUnlockedNow = isHongKongUnlocked();
             const isArcUnlockedNow = isArcUnlocked();
             const isWorldUnlockedNow = isWorldUnlocked();
+            const isG1UnlockedNow = isClassUnlocked('g1_spring');
 
             const justUnlockedDubai = (!wasDubaiUnlockedBefore && isDubaiUnlockedNow);
             const justUnlockedHk = (!wasHkUnlockedBefore && isHkUnlockedNow);
             const justUnlockedArc = (!wasArcUnlockedBefore && isArcUnlockedNow);
             const justUnlockedWorld = (!wasWorldUnlockedBefore && isWorldUnlockedNow);
-
-            document.getElementById('final-grade-label').textContent = `${cls.grade} ${cls.name} 結果`;
-            document.getElementById('final-score-display').textContent = `${correctCount} / ${currentQuestions.length} 問正解`;
-
+            const justUnlockedG1 = (!wasG1UnlockedBefore && isG1UnlockedNow);
             const stepUpBtn = document.getElementById('step-up-btn');
             stepUpBtn.classList.add('hidden');
 
@@ -1905,6 +3116,13 @@
                     stepUpBtn.onclick = () => startSingleRace(hkIdx);
                     stepUpBtn.classList.remove('hidden');
                     showToast("🇭🇰 海外G1「香港ヴァーズ」が解放されました！");
+                } else if (justUnlockedG1) {
+                    document.getElementById('final-subtext').textContent = "🎊 G3「農業記念」＆ G2「農林水産賞」の両方を制覇！！ついに最高峰のG1クラス（春・夏・秋・冬）が解放されました！愛馬を登録してG1へ挑もう！";
+                    stepUpBtn.innerHTML = `🐎 愛馬を登録してG1（天皇賞・春）へ挑む！ <i class="fa-solid fa-angles-right ml-1"></i>`;
+                    const g1SpringIdx = RACE_CLASSES.findIndex(c => c.id === 'g1_spring');
+                    stepUpBtn.onclick = () => startSingleRace(g1SpringIdx);
+                    stepUpBtn.classList.remove('hidden');
+                    showToast("👑 G1クラスが解放されました！愛馬を登録して出走しよう！");
                 } else if (isWorldRace) {
                     const clearTime = Math.max(1, 300 - remainingSeconds);
                     if (window.saveWorldG1ClearTime) {
@@ -1938,6 +3156,13 @@
                 } else {
                     document.getElementById('final-subtext').textContent = "素晴らしい騎乗でした！さらに上の重賞・G1レースにも挑戦してみよう！";
                 }
+            } else if (isIbisRace && isTimeOutLose) {
+                document.getElementById('final-trophy').textContent = '⚡⏱🐎';
+                document.getElementById('final-headline').textContent = "8秒経過…電撃戦タイムオーバー！";
+                document.getElementById('final-headline').className = "font-keiba text-2xl sm:text-4xl text-amber-600 mb-2";
+                document.getElementById('final-rank-display').textContent = "着外（8秒オーバー）";
+                document.getElementById('final-rank-display').className = "font-keiba text-2xl text-amber-400";
+                document.getElementById('final-subtext').textContent = "新潟直線1000mの電撃戦はわずか8秒勝負！迷わず一瞬で打ち込んで再挑戦しよう！";
             } else if (isWorldRace && isTimeOutLose) {
                 // 300秒オーバーは2着（負け）
                 document.getElementById('final-trophy').textContent = '⏱🥈🐎';
@@ -1968,7 +3193,17 @@
         // キャリアモードで次のクラスへ進む
         function proceedNextClass() {
             if (currentClassIndex < RACE_CLASSES.length - 1) {
-                currentClassIndex++;
+                const nextIdx = currentClassIndex + 1;
+                const nextCls = RACE_CLASSES[nextIdx];
+                if (!isClassUnlocked(nextCls.id)) {
+                    showToast("次のクラスの解放条件をまだ満たしていません！");
+                    return;
+                }
+                if (nextCls.id.startsWith('g1_') && !window.customHorseProfile) {
+                    openHorseCreatorModal(nextIdx, 'career');
+                    return;
+                }
+                currentClassIndex = nextIdx;
                 setupRace();
             }
         }
@@ -2012,4 +3247,4 @@
         }
     </script>
 </body>
-</html>
+</html>    
